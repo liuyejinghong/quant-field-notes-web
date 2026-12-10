@@ -159,6 +159,12 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("Fee Switch", "02-strategies/crypto/crypto-token-unlocks-delistings-governance.md"),
     ("Event Study", "03-backtesting-validation/event-study-methodology-and-pitfalls.md"),
     ("BHAR", "03-backtesting-validation/event-study-methodology-and-pitfalls.md"),
+    ("Passivbot", "06-research-systems/passivbot-architecture.md"),
+    ("Grid Trading", "02-strategies/crypto/crypto-grid-trading.md"),
+    ("Anti-Martingale", "05-risk-portfolio/martingale-dca-anti-martingale-sizing.md"),
+    ("Gambler's Ruin", "05-risk-portfolio/martingale-dca-anti-martingale-sizing.md"),
+    ("Shannon's Demon", "05-risk-portfolio/volatility-drag-and-leverage-decay.md"),
+    ("Rebalancing Premium", "05-risk-portfolio/volatility-drag-and-leverage-decay.md"),
 ]
 
 # Protected inline spans where auto-linking must NEVER touch text
