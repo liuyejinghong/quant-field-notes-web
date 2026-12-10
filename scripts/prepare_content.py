@@ -86,7 +86,7 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("TLOB", "06-research-systems/deep-lob-and-transformer-microstructure.md"),
     ("Riskfolio-Lib", "06-research-systems/open-source-quant-projects-landscape.md"),
     ("QuantLib", "06-research-systems/open-source-quant-projects-landscape.md"),
-    ("VectorBT", "06-research-systems/open-source-quant-projects-landscape.md"),
+    ("VectorBT", "03-backtesting-validation/vectorbt-simulation-assumptions.md"),
     ("LVR", "04-execution-microstructure/uniswap-v3-lvr-and-jit.md"),
     ("无常损失", "04-execution-microstructure/uniswap-v3-lvr-and-jit.md"),
     ("UFR", "04-execution-microstructure/retail-zero-fee-market-making.md"),
@@ -172,6 +172,8 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("Crisis Alpha", "02-strategies/multi-asset/managed-futures-cta-architecture.md"),
     ("Managed Futures", "02-strategies/multi-asset/managed-futures-cta-architecture.md"),
     ("vnpy_ctastrategy", "06-research-systems/china-futures-cta-engineering-vnpy.md"),
+    ("QuantConnect LEAN", "06-research-systems/lean-engine-architecture.md"),
+    ("Commons Clause", "03-backtesting-validation/vectorbt-simulation-assumptions.md"),
 ]
 
 # Protected inline spans where auto-linking must NEVER touch text
