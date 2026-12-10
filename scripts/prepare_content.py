@@ -102,11 +102,11 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("元标签", "01-foundations/triple-barrier-and-meta-labeling.md"),
     ("Fractional Differentiation", "01-foundations/fractional-differentiation.md"),
     ("分数阶差分", "01-foundations/fractional-differentiation.md"),
-    ("Ornstein-Uhlenbeck", "01-foundations/cointegration-hurst-and-ou.md"),
-    ("Hurst", "01-foundations/cointegration-hurst-and-ou.md"),
-    ("Kalman", "01-foundations/kalman-filter-and-state-space.md"),
-    ("卡尔曼滤波", "01-foundations/kalman-filter-and-state-space.md"),
-    ("GARCH", "01-foundations/garch-har-volatility-modeling.md"),
+    ("Ornstein-Uhlenbeck", "01-foundations/ornstein-uhlenbeck-half-life.md"),
+    ("Hurst", "01-foundations/hurst-exponent-and-variance-ratio.md"),
+    ("Kalman", "01-foundations/kalman-filter-state-space.md"),
+    ("卡尔曼滤波", "01-foundations/kalman-filter-state-space.md"),
+    ("GARCH", "01-foundations/garch-and-har-rv-volatility.md"),
     ("Copula", "01-foundations/extreme-value-theory-and-copulas.md"),
     ("凯利公式", "05-risk-portfolio/kelly-criterion.md"),
     ("Black-Litterman", "05-risk-portfolio/mvo-shrinkage-and-black-litterman.md"),
@@ -176,6 +176,52 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("Commons Clause", "03-backtesting-validation/vectorbt-simulation-assumptions.md"),
     ("AlphaGen", "09-indicators-factors/formulaic-alpha-mining-gp-rl-pitfalls.md"),
     ("gplearn", "09-indicators-factors/formulaic-alpha-mining-gp-rl-pitfalls.md"),
+    # High-signal unambiguous Chinese quant terms
+    ("幸存者偏差", "03-backtesting-validation/point-in-time-and-corporate-actions.md"),
+    ("动态前复权", "03-backtesting-validation/point-in-time-and-corporate-actions.md"),
+    ("未来函数", "03-backtesting-validation/twelve-backtest-pitfalls.md"),
+    ("前视偏差", "03-backtesting-validation/twelve-backtest-pitfalls.md"),
+    ("前视泄露", "03-backtesting-validation/twelve-backtest-pitfalls.md"),
+    ("多重检验", "03-backtesting-validation/overfitting-six-layer-audit.md"),
+    ("数据窥探", "03-backtesting-validation/overfitting-six-layer-audit.md"),
+    ("滚动前推", "03-backtesting-validation/walk-forward-and-cpcv.md"),
+    ("事件研究", "03-backtesting-validation/event-study-methodology-and-pitfalls.md"),
+    ("逆向选择", "04-execution-microstructure/maker-first-and-adverse-selection.md"),
+    ("市场冲击", "04-execution-microstructure/market-impact-kyle-amihud-sqrt.md"),
+    ("实施缺口", "04-execution-microstructure/slippage-decomposition-tca.md"),
+    ("自动减仓", "04-execution-microstructure/perp-mechanics-mark-adl-margin.md"),
+    ("标记价格", "04-execution-microstructure/perp-mechanics-mark-adl-margin.md"),
+    ("微价格", "04-execution-microstructure/lob-queue-priority-and-microprice.md"),
+    ("资金费率", "02-strategies/crypto/funding-rate-basis.md"),
+    ("期现基差", "02-strategies/crypto/funding-rate-basis.md"),
+    ("强平瀑布", "02-strategies/crypto/crypto-liquidation-cascade-reversal.md"),
+    ("网格交易", "02-strategies/crypto/crypto-grid-trading.md"),
+    ("断崖解锁", "02-strategies/crypto/crypto-token-unlocks-delistings-governance.md"),
+    ("并购套利", "02-strategies/equities/corporate-events-ma-rebalance-spinoff.md"),
+    ("横截面动量", "02-strategies/equities/cross-sectional-momentum.md"),
+    ("残差动量", "02-strategies/equities/residual-momentum.md"),
+    ("配对交易", "02-strategies/equities/pairs-trading.md"),
+    ("时间序列动量", "02-strategies/multi-asset/time-series-momentum.md"),
+    ("波动率目标", "02-strategies/multi-asset/volatility-targeting.md"),
+    ("危机 Alpha", "02-strategies/multi-asset/managed-futures-cta-architecture.md"),
+    ("风险平价", "02-strategies/multi-asset/risk-parity.md"),
+    ("波动率风险溢价", "02-strategies/options-volatility/volatility-risk-premium.md"),
+    ("订单簿失衡", "02-strategies/market-microstructure/order-book-imbalance.md"),
+    ("波动率拖累", "05-risk-portfolio/volatility-drag-and-leverage-decay.md"),
+    ("再平衡溢价", "05-risk-portfolio/volatility-drag-and-leverage-decay.md"),
+    ("分层回撤熔断", "05-risk-portfolio/drawdown-circuit-breakers-and-exit.md"),
+    ("调仓缓冲区", "05-risk-portfolio/buffering-and-turnover-speed-limit.md"),
+    ("层次风险平价", "05-risk-portfolio/hierarchical-risk-parity-hrp.md"),
+    ("马丁格尔", "05-risk-portfolio/martingale-dca-anti-martingale-sizing.md"),
+    ("反马丁", "05-risk-portfolio/martingale-dca-anti-martingale-sizing.md"),
+    ("协整检验", "01-foundations/cointegration-engle-granger-johansen.md"),
+    ("赫斯特指数", "01-foundations/hurst-exponent-and-variance-ratio.md"),
+    ("半衰期", "01-foundations/ornstein-uhlenbeck-half-life.md"),
+    ("三栏位标签", "01-foundations/triple-barrier-and-meta-labeling.md"),
+    ("信息驱动 K 线", "01-foundations/information-driven-bars.md"),
+    ("唐奇安通道", "09-indicators-factors/ichimoku-and-donchian-channels.md"),
+    ("幂等订单状态机", "06-research-systems/low-latency-cpp-rust-quant-basics.md"),
+    ("安全护栏", "08-agent-workflows/agent-trading-safety-guardrails.md"),
 ]
 
 # Protected inline spans where auto-linking must NEVER touch text
@@ -270,16 +316,38 @@ def autolink_card(md_path: Path, patterns: list[tuple[str, re.Pattern[str], Path
                     break
                 if target_abs in linked_targets:
                     continue
-                m = pat.search(seg)
-                if not m:
-                    continue
-                rel_link = os.path.relpath(target_abs, md_path.parent).replace(os.sep, "/")
-                if seg[max(0, m.start() - 2) : m.start()] == "**" and seg[m.end() : m.end() + 2] == "**":
-                    seg = seg[: m.start() - 2] + f"[**{m.group(0)}**]({rel_link})" + seg[m.end() + 2 :]
-                else:
-                    seg = seg[: m.start()] + f"[{m.group(0)}]({rel_link})" + seg[m.end() :]
-                linked_targets.add(target_abs)
-                injected += 1
+                # Re-split current seg so later terms never match inside an already-injected link
+                sub_parts = PROTECTED_SPAN_RE.split(seg)
+                replaced = False
+                for s_idx in range(0, len(sub_parts), 2):
+                    sub = sub_parts[s_idx]
+                    m = pat.search(sub)
+                    if not m:
+                        continue
+                    rel_link = os.path.relpath(target_abs, md_path.parent).replace(os.sep, "/")
+                    left_bold = sub[max(0, m.start() - 2) : m.start()] == "**"
+                    right_bold = sub[m.end() : m.end() + 2] == "**"
+                    if left_bold and right_bold:
+                        sub_parts[s_idx] = (
+                            sub[: m.start() - 2] + f"[**{m.group(0)}**]({rel_link})" + sub[m.end() + 2 :]
+                        )
+                    else:
+                        # Avoid creating CommonMark CJK bold-flanking bugs when flush with **
+                        if right_bold:
+                            after_ch = sub[m.end() + 2] if m.end() + 2 < len(sub) else " "
+                            if not after_ch.isspace() and not unicodedata.category(after_ch).startswith(("P", "S")):
+                                continue
+                        if left_bold:
+                            before_ch = sub[m.start() - 3] if m.start() - 3 >= 0 else " "
+                            if not before_ch.isspace() and not unicodedata.category(before_ch).startswith(("P", "S")):
+                                continue
+                        sub_parts[s_idx] = sub[: m.start()] + f"[{m.group(0)}]({rel_link})" + sub[m.end() :]
+                    replaced = True
+                    break
+                if replaced:
+                    seg = "".join(sub_parts)
+                    linked_targets.add(target_abs)
+                    injected += 1
             segments[idx] = seg
         out_lines.append("".join(segments))
 
@@ -462,7 +530,7 @@ def verify_commonmark_bold(out_dir: Path) -> list[str]:
                 continue
             if in_math:
                 continue
-            for m in re.finditer(r"\*\*([^\n*]+?)\*\*", line):
+            for m in re.finditer(r"\*\*((?:[^*\n]|\*(?!\*))+?)\*\*", line):
                 if line[: m.start()].count("`") % 2 == 1:
                     continue
                 inner = m.group(1)
