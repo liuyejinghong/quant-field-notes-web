@@ -48,9 +48,12 @@ jobs:
         working-directory: _quartz
         run: npm ci
 
-      - name: Apply site config & prepare auto-linked content
+      - name: Apply site config, custom Apple Liquid Glass theme & prepare content
         run: |
-          cp quartz.config.ts quartz.layout.ts _quartz/
+          cp quartz.config.ts quartz.layout.ts site.meta.ts _quartz/
+          cp styles/custom.scss _quartz/quartz/styles/custom.scss
+          rm -rf _quartz/quartz/custom-components
+          cp -r components _quartz/quartz/custom-components
           python3 scripts/prepare_content.py --source _data --out _quartz/content
 
       - name: Build static site with Quartz 4

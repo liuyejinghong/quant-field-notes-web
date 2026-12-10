@@ -1,15 +1,20 @@
 import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
+import TopBar from "./quartz/custom-components/TopBar"
+import ArticleActions from "./quartz/custom-components/ArticleActions"
+import SidebarBadge from "./quartz/custom-components/SidebarBadge"
+import { SITE_META } from "./site.meta"
 
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
-  header: [],
+  header: [TopBar()],
   afterBody: [],
   footer: Component.Footer({
     links: {
-      "🤖 AI Agent 外挂版 (GitHub)": "https://github.com/liuyejinghong/quant-field-notes",
-      "网页站源码": "https://github.com/liuyejinghong/quant-field-notes-web",
-      "配套审计工具 (Field Lab)": "https://github.com/liuyejinghong/field-lab",
+      "GitHub (quant-field-notes)": SITE_META.github.url,
+      "X (Twitter)": SITE_META.x.url,
+      "Field Lab 审计工具": SITE_META.github.fieldLabUrl,
+      "网页站源码": SITE_META.github.webRepoUrl,
     },
   }),
 }
@@ -22,28 +27,35 @@ export const defaultContentPageLayout: PageLayout = {
     }),
     Component.ArticleTitle(),
     Component.ContentMeta(),
+    ArticleActions(),
     Component.TagList(),
   ],
   left: [
-    Component.PageTitle(),
-    Component.MobileOnly(Component.Spacer()),
-    Component.Flex({
-      components: [
-        {
-          Component: Component.Search(),
-          grow: true,
-        },
-        { Component: Component.Darkmode() },
-        { Component: Component.ReaderMode() },
-      ],
-    }),
+    Component.Search(),
     Component.Explorer({
       title: "知识主题导航",
       folderDefaultState: "collapsed",
       folderClickBehavior: "link",
+      sortFn: (a, b) => {
+        if (a.isFolder && b.isFolder) {
+          return a.slugSegment.localeCompare(b.slugSegment, undefined, {
+            numeric: true,
+            sensitivity: "base",
+          })
+        }
+        if (!a.isFolder && !b.isFolder) {
+          return a.displayName.localeCompare(b.displayName, "zh-CN", {
+            numeric: true,
+            sensitivity: "base",
+          })
+        }
+        return a.isFolder ? -1 : 1
+      },
     }),
+    SidebarBadge(),
   ],
   right: [
+    Component.DesktopOnly(Component.TableOfContents()),
     Component.Graph({
       localGraph: {
         drag: true,
@@ -70,7 +82,6 @@ export const defaultContentPageLayout: PageLayout = {
         showTags: false,
       },
     }),
-    Component.DesktopOnly(Component.TableOfContents()),
     Component.Backlinks(),
   ],
 }
@@ -80,24 +91,31 @@ export const defaultListPageLayout: PageLayout = {
     Component.Breadcrumbs(),
     Component.ArticleTitle(),
     Component.ContentMeta(),
+    ArticleActions(),
   ],
   left: [
-    Component.PageTitle(),
-    Component.MobileOnly(Component.Spacer()),
-    Component.Flex({
-      components: [
-        {
-          Component: Component.Search(),
-          grow: true,
-        },
-        { Component: Component.Darkmode() },
-      ],
-    }),
+    Component.Search(),
     Component.Explorer({
       title: "知识主题导航",
       folderDefaultState: "collapsed",
       folderClickBehavior: "link",
+      sortFn: (a, b) => {
+        if (a.isFolder && b.isFolder) {
+          return a.slugSegment.localeCompare(b.slugSegment, undefined, {
+            numeric: true,
+            sensitivity: "base",
+          })
+        }
+        if (!a.isFolder && !b.isFolder) {
+          return a.displayName.localeCompare(b.displayName, "zh-CN", {
+            numeric: true,
+            sensitivity: "base",
+          })
+        }
+        return a.isFolder ? -1 : 1
+      },
     }),
+    SidebarBadge(),
   ],
   right: [],
 }
