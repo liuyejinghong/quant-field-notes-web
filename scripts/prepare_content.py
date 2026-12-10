@@ -174,6 +174,8 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("vnpy_ctastrategy", "06-research-systems/china-futures-cta-engineering-vnpy.md"),
     ("QuantConnect LEAN", "06-research-systems/lean-engine-architecture.md"),
     ("Commons Clause", "03-backtesting-validation/vectorbt-simulation-assumptions.md"),
+    ("AlphaGen", "09-indicators-factors/formulaic-alpha-mining-gp-rl-pitfalls.md"),
+    ("gplearn", "09-indicators-factors/formulaic-alpha-mining-gp-rl-pitfalls.md"),
 ]
 
 # Protected inline spans where auto-linking must NEVER touch text
