@@ -238,6 +238,9 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("BTC Yield", "02-strategies/equities/digital-asset-treasury-mnav-and-dilution.md"),
     ("Orderbook EWMA", "02-strategies/crypto/crypto-rwa-stock-perp-weekend-oracle-and-arb.md"),
     ("uniMMR", "05-risk-portfolio/futures-and-margin-sizing.md"),
+    ("FoSR", "03-backtesting-validation/functional-data-analysis-backtest-paths.md"),
+    ("SoFR", "03-backtesting-validation/functional-data-analysis-backtest-paths.md"),
+    ("scikit-fda", "03-backtesting-validation/functional-data-analysis-backtest-paths.md"),
     # High-signal unambiguous Chinese quant terms
     ("幸存者偏差", "03-backtesting-validation/point-in-time-and-corporate-actions.md"),
     ("动态前复权", "03-backtesting-validation/point-in-time-and-corporate-actions.md"),
@@ -335,6 +338,7 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("微盘股流动性危机", "02-strategies/equities/china-quant-strategy-landscape-and-industry-evolution.md"),
     ("多空收益互换", "02-strategies/equities/china-quant-strategy-landscape-and-industry-evolution.md"),
     ("壳价值", "07-postmortems-cases/case-anomaly-replication-in-china-a-shares.md"),
+    ("函数型数据分析", "03-backtesting-validation/functional-data-analysis-backtest-paths.md"),
 ]
 
 # Protected inline spans where auto-linking must NEVER touch text
