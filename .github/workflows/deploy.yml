@@ -55,6 +55,8 @@ jobs:
 
       - name: Build static site with Quartz 4
         working-directory: _quartz
+        env:
+          UMAMI_WEBSITE_ID: ${{ vars.UMAMI_WEBSITE_ID }}
         run: npx quartz build
 
       - name: Upload Pages artifact

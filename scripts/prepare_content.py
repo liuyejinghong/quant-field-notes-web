@@ -8,16 +8,62 @@ import re
 import shutil
 from pathlib import Path
 
-DOMAIN_TITLES: dict[str, tuple[str, str]] = {
-    "01-foundations": ("01 · 数理基础与术语", "Foundations & Glossary"),
-    "02-strategies": ("02 · 策略家族百科", "Strategy Library"),
-    "03-backtesting-validation": ("03 · 回测验证与反过拟合", "Backtesting & Validation"),
-    "04-execution-microstructure": ("04 · 执行微结构与链上机制", "Execution, Microstructure & On-Chain"),
-    "05-risk-portfolio": ("05 · 风控与仓位组合", "Risk & Portfolio Construction"),
-    "06-research-systems": ("06 · 量化系统与模型架构", "Research Systems, Models & Data"),
-    "07-postmortems-cases": ("07 · 外部案例与实证尸检", "Postmortems & Empirical Case Studies"),
-    "08-agent-workflows": ("08 · AI 辅助量化工作流与护栏", "Agent Workflows & Safety Guardrails"),
-    "09-indicators-factors": ("09 · 技术指标与量化因子库", "Indicators & Alpha Factors"),
+DOMAIN_META: dict[str, tuple[str, str, str]] = {
+    "01-foundations": (
+        "数理基础与术语",
+        "概率统计、时间序列、期权定价、协整/卡尔曼/GARCH 与金融机器学习防泄露底座。",
+        "Foundations & Glossary",
+    ),
+    "02-strategies": (
+        "策略家族百科",
+        "股票、加密、期货、商品、外汇、期权波动率与多资产 60+ 经典及实战策略拆解。",
+        "Strategy Library",
+    ),
+    "03-backtesting-validation": (
+        "回测验证与反过拟合",
+        "从 12 大回测陷阱、撮合引擎失真到六层反过拟合审计与实盘亏损病因体检。",
+        "Backtesting & Validation",
+    ),
+    "04-execution-microstructure": (
+        "执行微结构与盘口",
+        "盘口队列、Maker-First 降费、做市模型、零费率高频做市、市场冲击与链上 MEV/LVR。",
+        "Execution, Microstructure & On-Chain",
+    ),
+    "05-risk-portfolio": (
+        "风控与仓位组合",
+        "凯利公式、波动率拖累、分层回撤熔断、止损几何、HRP 与多策略风险平价配置。",
+        "Risk & Portfolio Construction",
+    ),
+    "06-research-systems": (
+        "量化系统与架构",
+        "研究栈与执行栈分层、主流开源回测/实盘框架对比、数据源卫生与低延迟工程基础。",
+        "Research Systems & Architecture",
+    ),
+    "07-postmortems-cases": (
+        "真实暴雷与实证复盘",
+        "涵盖 Knight Capital、LTCM、Volmageddon、加密 3·12、FTX 与公开实盘尸检案例。",
+        "Postmortems & Case Studies",
+    ),
+    "08-agent-workflows": (
+        "AI 辅助研究工作流",
+        "7 步量化研究流水线、独立挑刺审查清单、实盘安全护栏与变更控制规范。",
+        "Agent Workflows & Guardrails",
+    ),
+    "09-indicators-factors": (
+        "技术指标与因子库",
+        "拆解量价因子、Ehlers 数字滤波、订单流足迹图，同时排雷重绘与过拟合网红指标。",
+        "Indicators & Alpha Factors",
+    ),
+}
+
+STRATEGY_SUBDOMAIN_TITLES: dict[str, tuple[str, str]] = {
+    "commodities": ("大宗商品", "期限结构、展期收益、裂解/压榨价差与商品动量偏度策略。"),
+    "crypto": ("加密货币", "永续资金费率、期现与跨所套利、趋势跟踪、新币动量与网格边界。"),
+    "currencies": ("外汇市场", "外汇套息与美元套息、货币动量、购买力平价价值与伦敦开盘突破。"),
+    "equities": ("股票因子与套利", "横截面/残差动量、价值/质量/低波/BAB、财报漂移、配对与 PCA 统计套利。"),
+    "market-microstructure": ("盘口与订单流", "限价订单簿失衡（OBI）与高频微观结构信号。"),
+    "multi-asset": ("多资产与趋势配置", "时间序列动量、海龟突破、EWMAC、波动率目标、风险平价与日内突破体系。"),
+    "options-volatility": ("期权与波动率", "波动率风险溢价（VRP）、VIX 期货基差、离散度、Gamma Scalping 与跨式组合。"),
 }
 
 # Curated unambiguous quant concepts -> canonical relative path inside kb/
@@ -129,6 +175,9 @@ def autolink_card(md_path: Path, patterns: list[tuple[str, re.Pattern[str], Path
         return 0
     fm_block, body = parts[0], parts[1]
 
+    # Remove leading redundant H1 line (Quartz renders frontmatter title as H1)
+    body = re.sub(r"^\s*#\s+[^\n]+\n+", "", body, count=1)
+
     self_abs = md_path.resolve()
     linked_targets: set[Path] = {self_abs}
     prose_only = body.split("\n## 关联卡片", 1)[0]
@@ -192,29 +241,83 @@ def autolink_card(md_path: Path, patterns: list[tuple[str, re.Pattern[str], Path
             segments[idx] = seg
         out_lines.append("".join(segments))
 
-    if injected > 0:
-        md_path.write_text(fm_block + "\n---\n" + "\n".join(out_lines) + "\n", encoding="utf-8")
+    md_path.write_text(fm_block + "\n---\n" + "\n".join(out_lines) + "\n", encoding="utf-8")
     return injected
 
 
 def build_homepage(src_root: Path, out_dir: Path) -> None:
-    index_src = src_root / "INDEX.md"
-    raw = index_src.read_text(encoding="utf-8")
-    # Remove HTML anchors and top CLI code tip that refers to local scripts, rewrite kb/ links
-    body = re.sub(r"<a id=\"[^\"]+\"></a>\n", "", raw)
-    body = body.replace("](kb/", "](")
-    body = re.sub(r"\]\(#(0[1-9]-[a-z-]+)\)", r"](\1/index.md)", body)
-    fm = (
-        "---\n"
-        'title: "Quant Field Notes · 量化实战知识库"\n'
-        'description: "面向人类与 AI Agent 的高密度结构化量化交易知识库（187 张原子卡 · 交互式知识图谱 · 反向链接 · 悬停预览）"\n'
-        "---\n\n"
+    total_cards = sum(1 for p in out_dir.rglob("*.md") if p.name != "index.md")
+    domain_rows: list[str] = []
+    for dom, (zh, desc, _en) in DOMAIN_META.items():
+        dom_dir = out_dir / dom
+        cnt = sum(1 for p in dom_dir.rglob("*.md") if p.name != "index.md") if dom_dir.exists() else 0
+        domain_rows.append(f"| [**{zh}**]({dom}/index.md) | {desc} | {cnt} 篇 |")
+
+    content = "\n".join(
+        [
+            "---",
+            'title: "量化实战知识库"',
+            f'description: "面向实战交易者与量化研究者的开源知识库：收录 {total_cards} 篇高密度深度文章，覆盖策略、回测验真、盘口微结构、风控与真实暴雷复盘，每篇均写清适用边界与失效方式。"',
+            "---",
+            "",
+            "> **不卖课，不吹圣杯，先写清楚怎么会亏钱。**",
+            ">",
+            f"> 这里收录了 **{total_cards} 篇**经过去水提纯的量化实战笔记，涵盖从数理基础、指标因子、多资产策略到盘口执行、风控仓位与历史暴雷复盘的完整链路。每一篇都不只讲“原理怎么赚”，更重点写清**失效条件、反面证据与实盘暗坑**。",
+            "",
+            "---",
+            "",
+            "## 这座知识库有什么不一样？",
+            "",
+            "- **反自欺优先**：所有策略、指标与风控模型均标明证据来源（学术同行评审 / 实证复盘 / 从业者共识），并强制单列「失效方式与反面证据」，帮你第一时间识别重绘、未来函数与过拟合幻觉。",
+            "- **全链路实盘视角**：不只是纸面公式，重点拆解回测引擎与实盘的真实落差——跳空穿价、挂单队列排队、逆向选择、手续费拖累、资金费率与极端行情下的相关性崩塌。",
+            "- **网状互链，边读边跳**：正文中首次出现的专业术语（如 `GLFT`、`LVR`、`DSR`、`VPIN`、`UFR`）均可**鼠标悬停预览**或点击直达权威解释；右侧实时展示局部/全局知识图谱与反向引用，按 `Cmd / Ctrl + K` 可秒搜全站。",
+            "",
+            "---",
+            "",
+            "## 按你的问题，从这里开始读",
+            "",
+            "### 1. 担心自己的回测太好看不真实？先做避坑与体检",
+            "- [12 个回测陷阱](03-backtesting-validation/twelve-backtest-pitfalls.md) — 90% 的“纸面高夏普、实盘第一周亏损”都踩中了这 12 个坑",
+            "- [回测引擎真实度 6 大失真](03-backtesting-validation/backtest-engine-realism-pitfalls.md) — 跳空穿价、费率极性与滑点漏算如何把亏钱策略算成暴利",
+            "- [六层反过拟合审计框架](03-backtesting-validation/overfitting-six-layer-audit.md) — 用 DSR、PBO、Hansen SPA 与跨品种零重调给策略测谎",
+            "- [交易亏损病因体检（Trade Autopsy）](03-backtesting-validation/trade-loss-forensics.md) — 改策略之前，先分清亏损来自方向、止损插针还是摩擦磨损",
+            "",
+            "### 2. 想搞懂盘口微结构、被动挂单省费与做市逻辑",
+            "- [Maker-First 被动限价执行与逆向选择](04-execution-microstructure/maker-first-and-adverse-selection.md) — 如何靠被动挂单省下实盘手续费，同时不被急行军甩下车",
+            "- [个人小资金零费率高频做市](04-execution-microstructure/retail-zero-fee-market-making.md) — 拆解 USDC 零挂单费窗口、Lead-Lag 公允价、UFR 限频与容量天花板",
+            "- [做市核心模型：Avellaneda-Stoikov 与 GLFT](04-execution-microstructure/avellaneda-stoikov-and-glft-mm.md) — 理解库存偏斜、保留价与动态价差的底层数学",
+            "- [成交量分布 Volume Profile 与 Footprint 足迹图](09-indicators-factors/volume-profile-and-footprint-microstructure.md) — 区分原生逐笔订单流与图表近似估算的真假边界",
+            "",
+            "### 3. 看多了网红神指标与经典策略，想辨别真假边际",
+            "- [核回归（Nadaraya-Watson）与 Lorentzian 指标陷阱](09-indicators-factors/kernel-regression-and-knn-indicators.md) — 揭秘高赞图表“AI 指标”重绘与样本内过拟合的数学真相",
+            "- [ICT/SMC 量化形式化：FVG、订单块与 SMT 背离](09-indicators-factors/smart-money-concepts-fvg-ob.md) — 把主观盘面语言翻译成可证伪规则，看清视觉幸存者偏差",
+            "- [John Ehlers 数字信号处理滤波体系](09-indicators-factors/ehlers-dsp-filters-and-cycles.md) — SuperSmoother、Roofing Filter 与 MAMA/FAMA 的因果降噪边界",
+            "- [波动率管理组合](02-strategies/multi-asset/volatility-targeting.md) · [时间序列动量](02-strategies/multi-asset/time-series-momentum.md) · [资金费率与期现基差](02-strategies/crypto/funding-rate-basis.md)",
+            "",
+            "### 4. 以史为鉴：看看真实市场是怎么教做人的",
+            "- [2018 波动率末日（Volmageddon / XIV 爆仓）](07-postmortems-cases/case-volmageddon-xiv-2018.md) — 做空波动率一夜归零的机械踩踏复盘",
+            "- [加密 3·12 与 5·19 连环清算瀑布](07-postmortems-cases/case-crypto-312-and-519-cascades.md) — 流动性蒸发、交易所延迟与连环强平的尾部真相",
+            "- [2024 日元套息交易踩踏](07-postmortems-cases/case-carry-trade-unwind-yen-2024.md) · [Knight Capital 45 分钟亏掉 4.4 亿美元](07-postmortems-cases/case-knight-capital-2012.md)",
+            "",
+            "---",
+            "",
+            "## 九大知识主题导航",
+            "",
+            "| 主题版块 | 核心内容 | 收录 |",
+            "| :--- | :--- | ---: |",
+            *domain_rows,
+            "",
+            "---",
+            "",
+            "> **开放与持续迭代**：本站内容完全开源，数据与网页展示解耦托管于 [quant-field-notes](https://github.com/liuyejinghong/quant-field-notes)（同时支持直接挂载为 AI 助手的本地外挂知识库）。左侧目录或顶部搜索栏可随时探索全部主题。",
+            "",
+        ]
     )
-    (out_dir / "index.md").write_text(fm + body, encoding="utf-8")
+    (out_dir / "index.md").write_text(content, encoding="utf-8")
 
 
 def build_domain_indexes(out_dir: Path) -> None:
-    for dom, (zh, en) in DOMAIN_TITLES.items():
+    for dom, (zh, desc, _en) in DOMAIN_META.items():
         dom_dir = out_dir / dom
         if not dom_dir.exists():
             continue
@@ -222,14 +325,12 @@ def build_domain_indexes(out_dir: Path) -> None:
         lines = [
             "---",
             f'title: "{zh}"',
-            f'description: "{en} ({len(cards)} 张卡片)"',
+            f'description: "{desc}"',
             "---",
             "",
-            f"# {zh}",
+            f"> {desc}本主题共收录 **{len(cards)}** 篇文章。",
             "",
-            f"> **{en}** · 本域共收录 **{len(cards)}** 张原子知识卡。",
-            "",
-            "| 卡片 | 一句话核心判断 |",
+            "| 文章 | 核心观点 |",
             "| :--- | :--- |",
         ]
         for c in cards:
@@ -241,6 +342,33 @@ def build_domain_indexes(out_dir: Path) -> None:
             rel = c.relative_to(dom_dir).as_posix()
             lines.append(f"| [{title}]({rel}) | {summary} |")
         (dom_dir / "index.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    # Also create clean Chinese folder index pages for 02-strategies subdomains
+    strat_dir = out_dir / "02-strategies"
+    for sub, (sub_zh, sub_desc) in STRATEGY_SUBDOMAIN_TITLES.items():
+        sub_dir = strat_dir / sub
+        if not sub_dir.exists():
+            continue
+        cards = sorted(p for p in sub_dir.glob("*.md") if p.name != "index.md")
+        lines = [
+            "---",
+            f'title: "{sub_zh}"',
+            f'description: "{sub_desc}"',
+            "---",
+            "",
+            f"> {sub_desc}本分类共收录 **{len(cards)}** 篇策略拆解。",
+            "",
+            "| 策略 | 核心观点 |",
+            "| :--- | :--- |",
+        ]
+        for c in cards:
+            txt = c.read_text(encoding="utf-8")
+            m_t = re.search(r'^title:\s*"?(.+?)"?$', txt, re.M)
+            m_s = re.search(r'^summary:\s*"?(.+?)"?$', txt, re.M)
+            title = m_t.group(1).strip() if m_t else c.stem
+            summary = (m_s.group(1).strip() if m_s else "").replace("|", "\\|")
+            lines.append(f"| [{title}]({c.name}) | {summary} |")
+        (sub_dir / "index.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def verify_links(out_dir: Path) -> list[str]:
@@ -290,12 +418,18 @@ def main() -> int:
         shutil.copy2(src_file, dst)
         copied += 1
 
-    # 2. Apply Wikipedia-style first-occurrence concept auto-linking
+    # 2. Strip duplicate H1 & apply Wikipedia-style first-occurrence concept auto-linking
     patterns = _compile_concept_patterns(out_dir)
     total_links = 0
     linked_cards = 0
     for md_file in sorted(out_dir.rglob("*.md")):
         if md_file.name == "glossary.md":
+            # Only strip duplicate H1 on glossary
+            txt = md_file.read_text(encoding="utf-8")
+            if txt.startswith("---\n") and "\n---\n" in txt:
+                fm_b, b_txt = txt.split("\n---\n", 1)
+                b_txt = re.sub(r"^\s*#\s+[^\n]+\n+", "", b_txt, count=1)
+                md_file.write_text(fm_b + "\n---\n" + b_txt, encoding="utf-8")
             continue
         n = autolink_card(md_file, patterns)
         if n > 0:

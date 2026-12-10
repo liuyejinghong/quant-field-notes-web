@@ -1,13 +1,21 @@
 import { QuartzConfig } from "./quartz/cfg"
 import * as Plugin from "./quartz/plugins"
 
+const umamiWebsiteId = process.env.UMAMI_WEBSITE_ID?.trim()
+
 const config: QuartzConfig = {
   configuration: {
     pageTitle: "Quant Field Notes",
-    pageTitleSuffix: " · 量化实战知识库",
+    pageTitleSuffix: " | Quant Field Notes",
     enableSPA: true,
     enablePopovers: true,
-    analytics: null,
+    analytics: umamiWebsiteId
+      ? {
+          provider: "umami",
+          websiteId: umamiWebsiteId,
+          host: "https://cloud.umami.is",
+        }
+      : null,
     locale: "zh-CN",
     baseUrl: "liuyejinghong.github.io/quant-field-notes-web",
     ignorePatterns: ["private", "templates", ".obsidian"],

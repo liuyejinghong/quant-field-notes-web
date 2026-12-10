@@ -38,7 +38,7 @@ export const defaultContentPageLayout: PageLayout = {
       ],
     }),
     Component.Explorer({
-      title: "9 大量化知识域",
+      title: "知识主题导航",
       folderDefaultState: "collapsed",
       folderClickBehavior: "link",
     }),
@@ -94,7 +94,7 @@ export const defaultListPageLayout: PageLayout = {
       ],
     }),
     Component.Explorer({
-      title: "9 大量化知识域",
+      title: "知识主题导航",
       folderDefaultState: "collapsed",
       folderClickBehavior: "link",
     }),
