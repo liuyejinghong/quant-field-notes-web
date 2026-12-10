@@ -6,6 +6,7 @@ import argparse
 import os
 import re
 import shutil
+import unicodedata
 from pathlib import Path
 
 DOMAIN_META: dict[str, tuple[str, str, str]] = {
@@ -235,7 +236,10 @@ def autolink_card(md_path: Path, patterns: list[tuple[str, re.Pattern[str], Path
                 if not m:
                     continue
                 rel_link = os.path.relpath(target_abs, md_path.parent).replace(os.sep, "/")
-                seg = seg[: m.start()] + f"[{m.group(0)}]({rel_link})" + seg[m.end() :]
+                if seg[max(0, m.start() - 2) : m.start()] == "**" and seg[m.end() : m.end() + 2] == "**":
+                    seg = seg[: m.start() - 2] + f"[**{m.group(0)}**]({rel_link})" + seg[m.end() + 2 :]
+                else:
+                    seg = seg[: m.start()] + f"[{m.group(0)}]({rel_link})" + seg[m.end() :]
                 linked_targets.add(target_abs)
                 injected += 1
             segments[idx] = seg
@@ -392,6 +396,44 @@ def verify_links(out_dir: Path) -> list[str]:
     return broken
 
 
+def verify_commonmark_bold(out_dir: Path) -> list[str]:
+    issues: list[str] = []
+    for p in sorted(out_dir.rglob("*.md")):
+        txt = p.read_text(encoding="utf-8")
+        in_code = False
+        in_math = False
+        for lineno, line in enumerate(txt.splitlines(), 1):
+            st = line.strip()
+            if st.startswith("```"):
+                in_code = not in_code
+                continue
+            if in_code:
+                continue
+            if st.startswith("$$"):
+                if st == "$$" or st.count("$$") == 1:
+                    in_math = not in_math
+                continue
+            if in_math:
+                continue
+            for m in re.finditer(r"\*\*([^\n*]+?)\*\*", line):
+                if line[: m.start()].count("`") % 2 == 1:
+                    continue
+                inner = m.group(1)
+                if not inner or inner[0].isspace() or inner[-1].isspace():
+                    continue
+                before = line[m.start() - 1] if m.start() > 0 else " "
+                after = line[m.end()] if m.end() < len(line) else " "
+                b_cat = unicodedata.category(before)
+                a_cat = unicodedata.category(after)
+                s_cat = unicodedata.category(inner[0])
+                e_cat = unicodedata.category(inner[-1])
+                if e_cat.startswith(("P", "S")) and (not after.isspace() and not a_cat.startswith(("P", "S"))):
+                    issues.append(f"{p.relative_to(out_dir)}:{lineno} close: **{inner}**{after}")
+                if s_cat.startswith(("P", "S")) and (not before.isspace() and not b_cat.startswith(("P", "S"))):
+                    issues.append(f"{p.relative_to(out_dir)}:{lineno} open: {before}**{inner}**")
+    return issues
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", required=True, help="Path to upstream quant-field-notes repo")
@@ -440,16 +482,23 @@ def main() -> int:
     build_homepage(src_root, out_dir)
     build_domain_indexes(out_dir)
 
-    # 4. Verify zero broken relative links
+    # 4. Verify zero broken relative links & zero CommonMark bold flanking bugs
     broken = verify_links(out_dir)
     if broken:
         for b in broken[:20]:
             print(f"BROKEN LINK: {b}")
         raise SystemExit(f"Failed link verification ({len(broken)} broken links)")
 
+    bold_bugs = verify_commonmark_bold(out_dir)
+    if bold_bugs:
+        for b in bold_bugs[:20]:
+            print(f"COMMONMARK BOLD BUG: {b}")
+        raise SystemExit(f"Failed CommonMark bold verification ({len(bold_bugs)} issues)")
+
     print(
         f"Prepared {copied} cards + 10 index pages in {out_dir} | "
-        f"Auto-linked {total_links} first-occurrence concepts across {linked_cards} cards | 0 broken links."
+        f"Auto-linked {total_links} first-occurrence concepts across {linked_cards} cards | "
+        f"0 broken links | 0 CommonMark bold bugs."
     )
     return 0
 
