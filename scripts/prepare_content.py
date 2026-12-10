@@ -223,6 +223,14 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("Rule 606", "04-execution-microstructure/us-equity-order-routing-pfof-and-internalization.md"),
     ("Rule 612", "04-execution-microstructure/us-equity-order-routing-pfof-and-internalization.md"),
     ("BJZZ", "04-execution-microstructure/us-equity-order-routing-pfof-and-internalization.md"),
+    ("miniQMT", "06-research-systems/qmt-xtquant-broker-terminal-quant-platform.md"),
+    ("xtquant", "06-research-systems/qmt-xtquant-broker-terminal-quant-platform.md"),
+    ("vnpy_xt", "06-research-systems/qmt-xtquant-broker-terminal-quant-platform.md"),
+    ("RobustZScoreNorm", "09-indicators-factors/factor-preprocessing-neutralization-and-composite-pipeline.md"),
+    ("ICIR", "09-indicators-factors/factor-preprocessing-neutralization-and-composite-pipeline.md"),
+    ("CH-3", "07-postmortems-cases/case-anomaly-replication-in-china-a-shares.md"),
+    ("CH-4", "07-postmortems-cases/case-anomaly-replication-in-china-a-shares.md"),
+    ("q-factor", "07-postmortems-cases/case-anomaly-replication-in-china-a-shares.md"),
     # High-signal unambiguous Chinese quant terms
     ("幸存者偏差", "03-backtesting-validation/point-in-time-and-corporate-actions.md"),
     ("动态前复权", "03-backtesting-validation/point-in-time-and-corporate-actions.md"),
@@ -304,6 +312,14 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("车轮策略", "02-strategies/options-volatility/covered-call-csp-wheel-and-collar-mechanics.md"),
     ("授权钓鱼", "04-execution-microstructure/onchain-wallet-stablecoin-oracle-and-bridge-risks.md"),
     ("稳定币脱锚", "04-execution-microstructure/onchain-wallet-stablecoin-oracle-and-bridge-risks.md"),
+    ("程序化交易报告", "04-execution-microstructure/china-program-trading-reporting-and-hft-rules.md"),
+    ("高频交易认定", "04-execution-microstructure/china-program-trading-reporting-and-hft-rules.md"),
+    ("价格笼子", "03-backtesting-validation/ashare-backtest-fill-realism-and-frictions.md"),
+    ("再标准化", "09-indicators-factors/factor-preprocessing-neutralization-and-composite-pipeline.md"),
+    ("指数增强", "02-strategies/equities/china-quant-strategy-landscape-and-industry-evolution.md"),
+    ("微盘股流动性危机", "02-strategies/equities/china-quant-strategy-landscape-and-industry-evolution.md"),
+    ("多空收益互换", "02-strategies/equities/china-quant-strategy-landscape-and-industry-evolution.md"),
+    ("壳价值", "07-postmortems-cases/case-anomaly-replication-in-china-a-shares.md"),
 ]
 
 # Protected inline spans where auto-linking must NEVER touch text
