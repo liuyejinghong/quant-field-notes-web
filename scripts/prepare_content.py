@@ -131,7 +131,8 @@ def autolink_card(md_path: Path, patterns: list[tuple[str, re.Pattern[str], Path
 
     self_abs = md_path.resolve()
     linked_targets: set[Path] = {self_abs}
-    for raw_t in EXISTING_LINK_RE.findall(body):
+    prose_only = body.split("\n## 关联卡片", 1)[0]
+    for raw_t in EXISTING_LINK_RE.findall(prose_only):
         if raw_t.startswith(("http://", "https://")):
             continue
         clean = raw_t.split("#", 1)[0]
