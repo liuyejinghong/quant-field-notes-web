@@ -165,6 +165,13 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("Gambler's Ruin", "05-risk-portfolio/martingale-dca-anti-martingale-sizing.md"),
     ("Shannon's Demon", "05-risk-portfolio/volatility-drag-and-leverage-decay.md"),
     ("Rebalancing Premium", "05-risk-portfolio/volatility-drag-and-leverage-decay.md"),
+    ("NegRisk", "04-execution-microstructure/polymarket-arbitrage-negrisk-and-oracle-risk.md"),
+    ("Kalshi", "04-execution-microstructure/polymarket-arbitrage-negrisk-and-oracle-risk.md"),
+    ("py-clob-client", "04-execution-microstructure/polymarket-arbitrage-negrisk-and-oracle-risk.md"),
+    ("poly-market-maker", "02-strategies/market-microstructure/prediction-market-clob-market-making.md"),
+    ("Crisis Alpha", "02-strategies/multi-asset/managed-futures-cta-architecture.md"),
+    ("Managed Futures", "02-strategies/multi-asset/managed-futures-cta-architecture.md"),
+    ("vnpy_ctastrategy", "06-research-systems/china-futures-cta-engineering-vnpy.md"),
 ]
 
 # Protected inline spans where auto-linking must NEVER touch text
