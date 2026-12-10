@@ -148,6 +148,17 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("R-Breaker", "02-strategies/multi-asset/r-breaker.md"),
     ("PEAD", "02-strategies/equities/post-earnings-drift.md"),
     ("Piotroski F", "02-strategies/equities/piotroski-f-score.md"),
+    ("Merger Arbitrage", "02-strategies/equities/corporate-events-ma-rebalance-spinoff.md"),
+    ("Spin-Off", "02-strategies/equities/corporate-events-ma-rebalance-spinoff.md"),
+    ("Form 4", "02-strategies/equities/regulatory-filings-insider-and-buybacks.md"),
+    ("edgartools", "02-strategies/equities/regulatory-filings-insider-and-buybacks.md"),
+    ("Pre-FOMC", "02-strategies/multi-asset/macro-calendar-fomc-cpi-opex.md"),
+    ("IV Crush", "02-strategies/multi-asset/macro-calendar-fomc-cpi-opex.md"),
+    ("OpEx", "02-strategies/multi-asset/macro-calendar-fomc-cpi-opex.md"),
+    ("Cliff Unlock", "02-strategies/crypto/crypto-token-unlocks-delistings-governance.md"),
+    ("Fee Switch", "02-strategies/crypto/crypto-token-unlocks-delistings-governance.md"),
+    ("Event Study", "03-backtesting-validation/event-study-methodology-and-pitfalls.md"),
+    ("BHAR", "03-backtesting-validation/event-study-methodology-and-pitfalls.md"),
 ]
 
 # Protected inline spans where auto-linking must NEVER touch text
