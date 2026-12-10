@@ -176,6 +176,12 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("Commons Clause", "03-backtesting-validation/vectorbt-simulation-assumptions.md"),
     ("AlphaGen", "09-indicators-factors/formulaic-alpha-mining-gp-rl-pitfalls.md"),
     ("gplearn", "09-indicators-factors/formulaic-alpha-mining-gp-rl-pitfalls.md"),
+    ("Concretum Bands", "02-strategies/equities/concretum-noise-area-intraday-momentum.md"),
+    ("Noise Area", "02-strategies/equities/concretum-noise-area-intraday-momentum.md"),
+    ("Overnight Drift", "02-strategies/equities/overnight-vs-intraday.md"),
+    ("Liquidity Rewards", "02-strategies/market-microstructure/prediction-market-clob-market-making.md"),
+    ("Favorite-Longshot", "02-strategies/market-microstructure/prediction-market-category-strategies-and-pricing.md"),
+    ("Open Source Asset Pricing", "06-research-systems/data-sources-and-brokers.md"),
     # High-signal unambiguous Chinese quant terms
     ("幸存者偏差", "03-backtesting-validation/point-in-time-and-corporate-actions.md"),
     ("动态前复权", "03-backtesting-validation/point-in-time-and-corporate-actions.md"),
@@ -228,6 +234,12 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("未知回执", "06-research-systems/live-oms-reconciliation-and-recovery.md"),
     ("仓位断层", "06-research-systems/live-oms-reconciliation-and-recovery.md"),
     ("零到一交易系统装配蓝图", "06-research-systems/zero-to-one-trading-system-blueprint.md"),
+    ("噪声区", "02-strategies/equities/concretum-noise-area-intraday-momentum.md"),
+    ("日内动量", "02-strategies/equities/concretum-noise-area-intraday-momentum.md"),
+    ("隔夜漂移", "02-strategies/equities/overnight-vs-intraday.md"),
+    ("热门–冷门偏差", "02-strategies/market-microstructure/prediction-market-category-strategies-and-pricing.md"),
+    ("成交条件化", "04-execution-microstructure/queue-position-and-latency-modeling.md"),
+    ("失败案例库", "07-postmortems-cases/case-falsification-log.md"),
 ]
 
 # Protected inline spans where auto-linking must NEVER touch text
