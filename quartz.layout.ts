@@ -7,9 +7,9 @@ export const sharedPageComponents: SharedLayout = {
   afterBody: [],
   footer: Component.Footer({
     links: {
-      "数据主仓 (quant-field-notes)": "https://github.com/liuyejinghong/quant-field-notes",
-      "网页仓 (quant-field-notes-web)": "https://github.com/liuyejinghong/quant-field-notes-web",
-      "Field Lab": "https://github.com/liuyejinghong/field-lab",
+      "🤖 AI Agent 外挂版 (GitHub)": "https://github.com/liuyejinghong/quant-field-notes",
+      "网页站源码": "https://github.com/liuyejinghong/quant-field-notes-web",
+      "配套审计工具 (Field Lab)": "https://github.com/liuyejinghong/field-lab",
     },
   }),
 }
