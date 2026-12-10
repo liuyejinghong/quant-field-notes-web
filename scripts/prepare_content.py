@@ -222,6 +222,12 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("唐奇安通道", "09-indicators-factors/ichimoku-and-donchian-channels.md"),
     ("幂等订单状态机", "06-research-systems/low-latency-cpp-rust-quant-basics.md"),
     ("安全护栏", "08-agent-workflows/agent-trading-safety-guardrails.md"),
+    ("启动对账", "06-research-systems/live-oms-reconciliation-and-recovery.md"),
+    ("周期对账", "06-research-systems/live-oms-reconciliation-and-recovery.md"),
+    ("实盘对账", "06-research-systems/live-oms-reconciliation-and-recovery.md"),
+    ("未知回执", "06-research-systems/live-oms-reconciliation-and-recovery.md"),
+    ("仓位断层", "06-research-systems/live-oms-reconciliation-and-recovery.md"),
+    ("零到一交易系统装配蓝图", "06-research-systems/zero-to-one-trading-system-blueprint.md"),
 ]
 
 # Protected inline spans where auto-linking must NEVER touch text
@@ -410,6 +416,12 @@ def build_homepage(src_root: Path, out_dir: Path) -> None:
             "- [2018 波动率末日（Volmageddon / XIV 爆仓）](07-postmortems-cases/case-volmageddon-xiv-2018.md) — 做空波动率一夜归零的机械踩踏复盘",
             "- [加密 3·12 与 5·19 连环清算瀑布](07-postmortems-cases/case-crypto-312-and-519-cascades.md) — 流动性蒸发、交易所延迟与连环强平的尾部真相",
             "- [2024 日元套息交易踩踏](07-postmortems-cases/case-carry-trade-unwind-yen-2024.md) · [Knight Capital 45 分钟亏掉 4.4 亿美元](07-postmortems-cases/case-knight-capital-2012.md)",
+            "",
+            "### 5. 想从零搭建一套不重复造轮子的量化交易系统？",
+            "- [零到一交易系统装配蓝图](06-research-systems/zero-to-one-trading-system-blueprint.md) — Reuse / Buy / Own 三分红线、四赛道最小栈与四阶段渐进交付硬门禁",
+            "- [实盘 OMS 对账与恢复](06-research-systems/live-oms-reconciliation-and-recovery.md) — 基于 5 套开源实盘内核源码拆解未知回执、启动对账、保护单绑定与硬重启损失",
+            "- [GitHub 量化开源生态全景](06-research-systems/open-source-quant-projects-landscape.md) — 按 7 个层级甄别真能打的开源轮子与高星避坑区",
+            "- [AI 交易安全护栏原则](08-agent-workflows/agent-trading-safety-guardrails.md) · [量化策略 7 步研究流水线](08-agent-workflows/quant-research-pipeline.md)",
             "",
             "---",
             "",
