@@ -296,6 +296,12 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("Tsiveriotis-Fernandes", "02-strategies/multi-asset/convertible-bond-arbitrage-and-slow-moving-capital.md"),
     ("Slow-Moving Capital", "02-strategies/multi-asset/convertible-bond-arbitrage-and-slow-moving-capital.md"),
     ("Cross-Currency Basis", "02-strategies/currencies/fx-carry.md"),
+    ("IPCA", "02-strategies/equities/ml-empirical-asset-pricing-and-cross-sectional-models.md"),
+    ("Stochastic Discount Factor", "02-strategies/equities/ml-empirical-asset-pricing-and-cross-sectional-models.md"),
+    ("Double Machine Learning", "01-foundations/causal-factor-investing-and-debiased-ml.md"),
+    ("Neyman Orthogonality", "01-foundations/causal-factor-investing-and-debiased-ml.md"),
+    ("Invariant Causal Prediction", "01-foundations/causal-factor-investing-and-debiased-ml.md"),
+    ("Backdoor Criterion", "01-foundations/causal-factor-investing-and-debiased-ml.md"),
     # High-signal unambiguous Chinese quant terms
     ("幸存者偏差", "03-backtesting-validation/point-in-time-and-corporate-actions.md"),
     ("动态前复权", "03-backtesting-validation/point-in-time-and-corporate-actions.md"),
@@ -444,6 +450,12 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("可转债套利", "02-strategies/multi-asset/convertible-bond-arbitrage-and-slow-moving-capital.md"),
     ("慢速资本", "02-strategies/multi-asset/convertible-bond-arbitrage-and-slow-moving-capital.md"),
     ("交叉货币基差", "02-strategies/currencies/fx-carry.md"),
+    ("随机贴现因子", "02-strategies/equities/ml-empirical-asset-pricing-and-cross-sectional-models.md"),
+    ("因果因子投资", "01-foundations/causal-factor-investing-and-debiased-ml.md"),
+    ("去偏机器学习", "01-foundations/causal-factor-investing-and-debiased-ml.md"),
+    ("后门准则", "01-foundations/causal-factor-investing-and-debiased-ml.md"),
+    ("碰撞偏差", "01-foundations/causal-factor-investing-and-debiased-ml.md"),
+    ("干扰效应", "08-agent-workflows/rag-and-llm-in-quant-research.md"),
 ]
 
 # Protected inline spans where auto-linking must NEVER touch text
