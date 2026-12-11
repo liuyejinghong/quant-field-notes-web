@@ -283,6 +283,13 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("GCAR", "02-strategies/multi-asset/cross-asset-carry-and-global-carry-factor.md"),
     ("Macro Momentum", "02-strategies/multi-asset/systematic-global-macro-and-macro-momentum.md"),
     ("All Weather", "02-strategies/multi-asset/risk-parity.md"),
+    ("Vanna-Volga", "02-strategies/options-volatility/dynamic-hedging-shadow-greeks-and-rv-estimators.md"),
+    ("Sticky-Strike", "02-strategies/options-volatility/dynamic-hedging-shadow-greeks-and-rv-estimators.md"),
+    ("Sticky-Delta", "02-strategies/options-volatility/dynamic-hedging-shadow-greeks-and-rv-estimators.md"),
+    ("Forward Volatility", "02-strategies/options-volatility/vol-surface-rv-forward-vol-vvix-and-dealer-flows.md"),
+    ("Variance Time", "02-strategies/options-volatility/vol-surface-rv-forward-vol-vvix-and-dealer-flows.md"),
+    ("VVIX", "02-strategies/options-volatility/vol-surface-rv-forward-vol-vvix-and-dealer-flows.md"),
+    ("Vega Flip", "02-strategies/options-volatility/vol-surface-rv-forward-vol-vvix-and-dealer-flows.md"),
     # High-signal unambiguous Chinese quant terms
     ("幸存者偏差", "03-backtesting-validation/point-in-time-and-corporate-actions.md"),
     ("动态前复权", "03-backtesting-validation/point-in-time-and-corporate-actions.md"),
@@ -418,6 +425,12 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("全球套息因子", "02-strategies/multi-asset/cross-asset-carry-and-global-carry-factor.md"),
     ("宏观动量", "02-strategies/multi-asset/systematic-global-macro-and-macro-momentum.md"),
     ("股债相关性", "02-strategies/multi-asset/risk-parity.md"),
+    ("影子希腊字母", "02-strategies/options-volatility/dynamic-hedging-shadow-greeks-and-rv-estimators.md"),
+    ("最小方差 Delta", "02-strategies/options-volatility/dynamic-hedging-shadow-greeks-and-rv-estimators.md"),
+    ("远期方差", "02-strategies/options-volatility/vol-surface-rv-forward-vol-vvix-and-dealer-flows.md"),
+    ("方差时间", "02-strategies/options-volatility/vol-surface-rv-forward-vol-vvix-and-dealer-flows.md"),
+    ("波动率之波动率", "02-strategies/options-volatility/vol-surface-rv-forward-vol-vvix-and-dealer-flows.md"),
+    ("特别开盘报价", "02-strategies/options-volatility/vix-model-free-calculation.md"),
 ]
 
 # Protected inline spans where auto-linking must NEVER touch text
