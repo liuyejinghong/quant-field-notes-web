@@ -248,6 +248,8 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("Broker Emulator", "03-backtesting-validation/tradingview-pinescript-backtest-and-repaint-pitfalls.md"),
     ("Bar Magnifier", "03-backtesting-validation/tradingview-pinescript-backtest-and-repaint-pitfalls.md"),
     ("PineTS", "03-backtesting-validation/tradingview-pinescript-backtest-and-repaint-pitfalls.md"),
+    ("PyneCore", "03-backtesting-validation/tradingview-pinescript-backtest-and-repaint-pitfalls.md"),
+    ("PyneComp", "03-backtesting-validation/tradingview-pinescript-backtest-and-repaint-pitfalls.md"),
     ("Authorized Participant", "02-strategies/market-microstructure/etf-arbitrage-ap-creation-redemption.md"),
     ("Custom Baskets", "02-strategies/market-microstructure/etf-arbitrage-ap-creation-redemption.md"),
     ("Transfer Coefficient", "05-risk-portfolio/fundamental-law-of-active-management-and-breadth.md"),
