@@ -290,6 +290,12 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("Variance Time", "02-strategies/options-volatility/vol-surface-rv-forward-vol-vvix-and-dealer-flows.md"),
     ("VVIX", "02-strategies/options-volatility/vol-surface-rv-forward-vol-vvix-and-dealer-flows.md"),
     ("Vega Flip", "02-strategies/options-volatility/vol-surface-rv-forward-vol-vvix-and-dealer-flows.md"),
+    ("Cheapest-to-Deliver", "02-strategies/multi-asset/treasury-cash-futures-basis-and-fi-arbitrage.md"),
+    ("Implied Repo Rate", "02-strategies/multi-asset/treasury-cash-futures-basis-and-fi-arbitrage.md"),
+    ("Special Repo", "02-strategies/multi-asset/treasury-cash-futures-basis-and-fi-arbitrage.md"),
+    ("Tsiveriotis-Fernandes", "02-strategies/multi-asset/convertible-bond-arbitrage-and-slow-moving-capital.md"),
+    ("Slow-Moving Capital", "02-strategies/multi-asset/convertible-bond-arbitrage-and-slow-moving-capital.md"),
+    ("Cross-Currency Basis", "02-strategies/currencies/fx-carry.md"),
     # High-signal unambiguous Chinese quant terms
     ("幸存者偏差", "03-backtesting-validation/point-in-time-and-corporate-actions.md"),
     ("动态前复权", "03-backtesting-validation/point-in-time-and-corporate-actions.md"),
@@ -431,6 +437,13 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("方差时间", "02-strategies/options-volatility/vol-surface-rv-forward-vol-vvix-and-dealer-flows.md"),
     ("波动率之波动率", "02-strategies/options-volatility/vol-surface-rv-forward-vol-vvix-and-dealer-flows.md"),
     ("特别开盘报价", "02-strategies/options-volatility/vix-model-free-calculation.md"),
+    ("最便宜可交割券", "02-strategies/multi-asset/treasury-cash-futures-basis-and-fi-arbitrage.md"),
+    ("隐含回购利率", "02-strategies/multi-asset/treasury-cash-futures-basis-and-fi-arbitrage.md"),
+    ("特券回购", "02-strategies/multi-asset/treasury-cash-futures-basis-and-fi-arbitrage.md"),
+    ("国债基差", "02-strategies/multi-asset/treasury-cash-futures-basis-and-fi-arbitrage.md"),
+    ("可转债套利", "02-strategies/multi-asset/convertible-bond-arbitrage-and-slow-moving-capital.md"),
+    ("慢速资本", "02-strategies/multi-asset/convertible-bond-arbitrage-and-slow-moving-capital.md"),
+    ("交叉货币基差", "02-strategies/currencies/fx-carry.md"),
 ]
 
 # Protected inline spans where auto-linking must NEVER touch text
