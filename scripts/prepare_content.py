@@ -255,6 +255,12 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("Flip Test", "03-backtesting-validation/monte-carlo-and-permutation-tests.md"),
     ("Random Entry Test", "03-backtesting-validation/monte-carlo-and-permutation-tests.md"),
     ("Glosten-Milgrom", "04-execution-microstructure/market-impact-kyle-amihud-sqrt.md"),
+    ("Order Anticipators", "04-execution-microstructure/trader-taxonomy-zero-sum-and-dealer-spread-economics.md"),
+    ("Order Anticipator", "04-execution-microstructure/trader-taxonomy-zero-sum-and-dealer-spread-economics.md"),
+    ("Quote-Matching", "04-execution-microstructure/trader-taxonomy-zero-sum-and-dealer-spread-economics.md"),
+    ("Utilitarian Traders", "04-execution-microstructure/trader-taxonomy-zero-sum-and-dealer-spread-economics.md"),
+    ("Futile Traders", "04-execution-microstructure/trader-taxonomy-zero-sum-and-dealer-spread-economics.md"),
+    ("qtmath", "06-research-systems/open-source-quant-projects-landscape.md"),
     # High-signal unambiguous Chinese quant terms
     ("幸存者偏差", "03-backtesting-validation/point-in-time-and-corporate-actions.md"),
     ("动态前复权", "03-backtesting-validation/point-in-time-and-corporate-actions.md"),
@@ -366,6 +372,10 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("有效独立宽度", "05-risk-portfolio/fundamental-law-of-active-management-and-breadth.md"),
     ("反向信号测试", "03-backtesting-validation/monte-carlo-and-permutation-tests.md"),
     ("研究预注册", "03-backtesting-validation/preflight-checklist.md"),
+    ("交易者三分法", "04-execution-microstructure/trader-taxonomy-zero-sum-and-dealer-spread-economics.md"),
+    ("功利型交易者", "04-execution-microstructure/trader-taxonomy-zero-sum-and-dealer-spread-economics.md"),
+    ("徒劳型交易者", "04-execution-microstructure/trader-taxonomy-zero-sum-and-dealer-spread-economics.md"),
+    ("订单预测者", "04-execution-microstructure/trader-taxonomy-zero-sum-and-dealer-spread-economics.md"),
 ]
 
 # Protected inline spans where auto-linking must NEVER touch text
