@@ -279,6 +279,10 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("PTFS", "02-strategies/multi-asset/trend-following-convexity-variance-and-signal-saturation.md"),
     ("Lookback Straddle", "02-strategies/multi-asset/trend-following-convexity-variance-and-signal-saturation.md"),
     ("Signature Plot", "02-strategies/multi-asset/trend-following-convexity-variance-and-signal-saturation.md"),
+    ("Global Carry Factor", "02-strategies/multi-asset/cross-asset-carry-and-global-carry-factor.md"),
+    ("GCAR", "02-strategies/multi-asset/cross-asset-carry-and-global-carry-factor.md"),
+    ("Macro Momentum", "02-strategies/multi-asset/systematic-global-macro-and-macro-momentum.md"),
+    ("All Weather", "02-strategies/multi-asset/risk-parity.md"),
     # High-signal unambiguous Chinese quant terms
     ("幸存者偏差", "03-backtesting-validation/point-in-time-and-corporate-actions.md"),
     ("动态前复权", "03-backtesting-validation/point-in-time-and-corporate-actions.md"),
@@ -410,6 +414,10 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("信号饱和", "02-strategies/multi-asset/trend-following-convexity-variance-and-signal-saturation.md"),
     ("发散型策略", "02-strategies/multi-asset/cta-schools-pure-trend-vs-diversified-and-alternative-markets.md"),
     ("另类市场", "02-strategies/multi-asset/cta-schools-pure-trend-vs-diversified-and-alternative-markets.md"),
+    ("跨资产套息", "02-strategies/multi-asset/cross-asset-carry-and-global-carry-factor.md"),
+    ("全球套息因子", "02-strategies/multi-asset/cross-asset-carry-and-global-carry-factor.md"),
+    ("宏观动量", "02-strategies/multi-asset/systematic-global-macro-and-macro-momentum.md"),
+    ("股债相关性", "02-strategies/multi-asset/risk-parity.md"),
 ]
 
 # Protected inline spans where auto-linking must NEVER touch text
