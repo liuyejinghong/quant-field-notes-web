@@ -276,6 +276,9 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("Random-Maturity Arbitrage", "02-strategies/crypto/perpetual-futures-no-arbitrage-pricing-and-rma.md"),
     ("Gotobi", "02-strategies/currencies/fx-benchmark-fixings-gotobi-and-wmr.md"),
     ("WMR Fix", "02-strategies/currencies/fx-benchmark-fixings-gotobi-and-wmr.md"),
+    ("PTFS", "02-strategies/multi-asset/trend-following-convexity-variance-and-signal-saturation.md"),
+    ("Lookback Straddle", "02-strategies/multi-asset/trend-following-convexity-variance-and-signal-saturation.md"),
+    ("Signature Plot", "02-strategies/multi-asset/trend-following-convexity-variance-and-signal-saturation.md"),
     # High-signal unambiguous Chinese quant terms
     ("幸存者偏差", "03-backtesting-validation/point-in-time-and-corporate-actions.md"),
     ("动态前复权", "03-backtesting-validation/point-in-time-and-corporate-actions.md"),
@@ -402,6 +405,11 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("钳位资金费", "02-strategies/crypto/perpetual-futures-no-arbitrage-pricing-and-rma.md"),
     ("东京定盘", "02-strategies/currencies/fx-benchmark-fixings-gotobi-and-wmr.md"),
     ("伦敦定盘", "02-strategies/currencies/fx-benchmark-fixings-gotobi-and-wmr.md"),
+    ("趋势凸性", "02-strategies/multi-asset/trend-following-convexity-variance-and-signal-saturation.md"),
+    ("回望跨式", "02-strategies/multi-asset/trend-following-convexity-variance-and-signal-saturation.md"),
+    ("信号饱和", "02-strategies/multi-asset/trend-following-convexity-variance-and-signal-saturation.md"),
+    ("发散型策略", "02-strategies/multi-asset/cta-schools-pure-trend-vs-diversified-and-alternative-markets.md"),
+    ("另类市场", "02-strategies/multi-asset/cta-schools-pure-trend-vs-diversified-and-alternative-markets.md"),
 ]
 
 # Protected inline spans where auto-linking must NEVER touch text
