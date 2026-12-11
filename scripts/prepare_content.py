@@ -264,6 +264,11 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("Gann Swing Chart", "09-indicators-factors/gann-swing-chart-and-pivot-breakout.md"),
     ("Gann Swing", "09-indicators-factors/gann-swing-chart-and-pivot-breakout.md"),
     ("HiLo Activator", "09-indicators-factors/gann-swing-chart-and-pivot-breakout.md"),
+    ("Frequent Batch Auctions", "04-execution-microstructure/latency-arbitrage-races-and-market-design.md"),
+    ("Crumbling Quote", "04-execution-microstructure/latency-arbitrage-races-and-market-design.md"),
+    ("Speed Bump", "04-execution-microstructure/latency-arbitrage-races-and-market-design.md"),
+    ("D-Limit", "04-execution-microstructure/latency-arbitrage-races-and-market-design.md"),
+    ("SPSCQueue", "06-research-systems/low-latency-cpp-rust-quant-basics.md"),
     # High-signal unambiguous Chinese quant terms
     ("幸存者偏差", "03-backtesting-validation/point-in-time-and-corporate-actions.md"),
     ("动态前复权", "03-backtesting-validation/point-in-time-and-corporate-actions.md"),
@@ -380,6 +385,9 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("徒劳型交易者", "04-execution-microstructure/trader-taxonomy-zero-sum-and-dealer-spread-economics.md"),
     ("订单预测者", "04-execution-microstructure/trader-taxonomy-zero-sum-and-dealer-spread-economics.md"),
     ("江恩摆动图", "09-indicators-factors/gann-swing-chart-and-pivot-breakout.md"),
+    ("延迟套利", "04-execution-microstructure/latency-arbitrage-races-and-market-design.md"),
+    ("批次拍卖", "04-execution-microstructure/latency-arbitrage-races-and-market-design.md"),
+    ("速度层级", "04-execution-microstructure/hft-firm-economics-and-speed-hierarchy.md"),
 ]
 
 # Protected inline spans where auto-linking must NEVER touch text
