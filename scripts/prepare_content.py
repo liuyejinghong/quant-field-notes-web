@@ -248,6 +248,13 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("Broker Emulator", "03-backtesting-validation/tradingview-pinescript-backtest-and-repaint-pitfalls.md"),
     ("Bar Magnifier", "03-backtesting-validation/tradingview-pinescript-backtest-and-repaint-pitfalls.md"),
     ("PineTS", "03-backtesting-validation/tradingview-pinescript-backtest-and-repaint-pitfalls.md"),
+    ("Authorized Participant", "02-strategies/market-microstructure/etf-arbitrage-ap-creation-redemption.md"),
+    ("Custom Baskets", "02-strategies/market-microstructure/etf-arbitrage-ap-creation-redemption.md"),
+    ("Transfer Coefficient", "05-risk-portfolio/fundamental-law-of-active-management-and-breadth.md"),
+    ("Effective Breadth", "05-risk-portfolio/fundamental-law-of-active-management-and-breadth.md"),
+    ("Flip Test", "03-backtesting-validation/monte-carlo-and-permutation-tests.md"),
+    ("Random Entry Test", "03-backtesting-validation/monte-carlo-and-permutation-tests.md"),
+    ("Glosten-Milgrom", "04-execution-microstructure/market-impact-kyle-amihud-sqrt.md"),
     # High-signal unambiguous Chinese quant terms
     ("幸存者偏差", "03-backtesting-validation/point-in-time-and-corporate-actions.md"),
     ("动态前复权", "03-backtesting-validation/point-in-time-and-corporate-actions.md"),
@@ -353,6 +360,12 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("脉冲响应", "01-foundations/vector-autoregression-granger-and-bvar.md"),
     ("信息份额", "01-foundations/vector-autoregression-granger-and-bvar.md"),
     ("Minnesota 先验", "01-foundations/vector-autoregression-granger-and-bvar.md"),
+    ("ETF 套利", "02-strategies/market-microstructure/etf-arbitrage-ap-creation-redemption.md"),
+    ("授权参与人", "02-strategies/market-microstructure/etf-arbitrage-ap-creation-redemption.md"),
+    ("主动管理基本定律", "05-risk-portfolio/fundamental-law-of-active-management-and-breadth.md"),
+    ("有效独立宽度", "05-risk-portfolio/fundamental-law-of-active-management-and-breadth.md"),
+    ("反向信号测试", "03-backtesting-validation/monte-carlo-and-permutation-tests.md"),
+    ("研究预注册", "03-backtesting-validation/preflight-checklist.md"),
 ]
 
 # Protected inline spans where auto-linking must NEVER touch text
