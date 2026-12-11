@@ -269,6 +269,10 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("Speed Bump", "04-execution-microstructure/latency-arbitrage-races-and-market-design.md"),
     ("D-Limit", "04-execution-microstructure/latency-arbitrage-races-and-market-design.md"),
     ("SPSCQueue", "06-research-systems/low-latency-cpp-rust-quant-basics.md"),
+    ("cvxportfolio", "05-risk-portfolio/multi-period-portfolio-optimization-and-transaction-costs.md"),
+    ("Aim Portfolio", "05-risk-portfolio/multi-period-portfolio-optimization-and-transaction-costs.md"),
+    ("Trade Netting", "05-risk-portfolio/multi-period-portfolio-optimization-and-transaction-costs.md"),
+    ("Equity Market Neutral", "02-strategies/equities/market-neutral-factor-neutralization-and-idiosyncratic-sizing.md"),
     # High-signal unambiguous Chinese quant terms
     ("幸存者偏差", "03-backtesting-validation/point-in-time-and-corporate-actions.md"),
     ("动态前复权", "03-backtesting-validation/point-in-time-and-corporate-actions.md"),
@@ -388,6 +392,9 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("延迟套利", "04-execution-microstructure/latency-arbitrage-races-and-market-design.md"),
     ("批次拍卖", "04-execution-microstructure/latency-arbitrage-races-and-market-design.md"),
     ("速度层级", "04-execution-microstructure/hft-firm-economics-and-speed-hierarchy.md"),
+    ("多期组合优化", "05-risk-portfolio/multi-period-portfolio-optimization-and-transaction-costs.md"),
+    ("交易净额化", "05-risk-portfolio/multi-period-portfolio-optimization-and-transaction-costs.md"),
+    ("特质波动率定仓", "02-strategies/equities/market-neutral-factor-neutralization-and-idiosyncratic-sizing.md"),
 ]
 
 # Protected inline spans where auto-linking must NEVER touch text
