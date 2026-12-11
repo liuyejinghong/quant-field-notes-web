@@ -241,6 +241,13 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("FoSR", "03-backtesting-validation/functional-data-analysis-backtest-paths.md"),
     ("SoFR", "03-backtesting-validation/functional-data-analysis-backtest-paths.md"),
     ("scikit-fda", "03-backtesting-validation/functional-data-analysis-backtest-paths.md"),
+    ("CAViaR", "01-foundations/quantile-regression-caviar-and-tail-modeling.md"),
+    ("Quantile Regression", "01-foundations/quantile-regression-caviar-and-tail-modeling.md"),
+    ("BVAR", "01-foundations/vector-autoregression-granger-and-bvar.md"),
+    ("FAVAR", "01-foundations/vector-autoregression-granger-and-bvar.md"),
+    ("Broker Emulator", "03-backtesting-validation/tradingview-pinescript-backtest-and-repaint-pitfalls.md"),
+    ("Bar Magnifier", "03-backtesting-validation/tradingview-pinescript-backtest-and-repaint-pitfalls.md"),
+    ("PineTS", "03-backtesting-validation/tradingview-pinescript-backtest-and-repaint-pitfalls.md"),
     # High-signal unambiguous Chinese quant terms
     ("幸存者偏差", "03-backtesting-validation/point-in-time-and-corporate-actions.md"),
     ("动态前复权", "03-backtesting-validation/point-in-time-and-corporate-actions.md"),
@@ -339,6 +346,13 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("多空收益互换", "02-strategies/equities/china-quant-strategy-landscape-and-industry-evolution.md"),
     ("壳价值", "07-postmortems-cases/case-anomaly-replication-in-china-a-shares.md"),
     ("函数型数据分析", "03-backtesting-validation/functional-data-analysis-backtest-paths.md"),
+    ("分位数回归", "01-foundations/quantile-regression-caviar-and-tail-modeling.md"),
+    ("分位交叉", "01-foundations/quantile-regression-caviar-and-tail-modeling.md"),
+    ("Pinball 损失", "01-foundations/quantile-regression-caviar-and-tail-modeling.md"),
+    ("Granger 因果", "01-foundations/vector-autoregression-granger-and-bvar.md"),
+    ("脉冲响应", "01-foundations/vector-autoregression-granger-and-bvar.md"),
+    ("信息份额", "01-foundations/vector-autoregression-granger-and-bvar.md"),
+    ("Minnesota 先验", "01-foundations/vector-autoregression-granger-and-bvar.md"),
 ]
 
 # Protected inline spans where auto-linking must NEVER touch text
