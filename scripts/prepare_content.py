@@ -273,6 +273,9 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("Aim Portfolio", "05-risk-portfolio/multi-period-portfolio-optimization-and-transaction-costs.md"),
     ("Trade Netting", "05-risk-portfolio/multi-period-portfolio-optimization-and-transaction-costs.md"),
     ("Equity Market Neutral", "02-strategies/equities/market-neutral-factor-neutralization-and-idiosyncratic-sizing.md"),
+    ("Random-Maturity Arbitrage", "02-strategies/crypto/perpetual-futures-no-arbitrage-pricing-and-rma.md"),
+    ("Gotobi", "02-strategies/currencies/fx-benchmark-fixings-gotobi-and-wmr.md"),
+    ("WMR Fix", "02-strategies/currencies/fx-benchmark-fixings-gotobi-and-wmr.md"),
     # High-signal unambiguous Chinese quant terms
     ("幸存者偏差", "03-backtesting-validation/point-in-time-and-corporate-actions.md"),
     ("动态前复权", "03-backtesting-validation/point-in-time-and-corporate-actions.md"),
@@ -395,6 +398,10 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("多期组合优化", "05-risk-portfolio/multi-period-portfolio-optimization-and-transaction-costs.md"),
     ("交易净额化", "05-risk-portfolio/multi-period-portfolio-optimization-and-transaction-costs.md"),
     ("特质波动率定仓", "02-strategies/equities/market-neutral-factor-neutralization-and-idiosyncratic-sizing.md"),
+    ("随机到期套利", "02-strategies/crypto/perpetual-futures-no-arbitrage-pricing-and-rma.md"),
+    ("钳位资金费", "02-strategies/crypto/perpetual-futures-no-arbitrage-pricing-and-rma.md"),
+    ("东京定盘", "02-strategies/currencies/fx-benchmark-fixings-gotobi-and-wmr.md"),
+    ("伦敦定盘", "02-strategies/currencies/fx-benchmark-fixings-gotobi-and-wmr.md"),
 ]
 
 # Protected inline spans where auto-linking must NEVER touch text
