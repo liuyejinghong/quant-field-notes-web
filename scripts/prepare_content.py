@@ -261,6 +261,9 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("Utilitarian Traders", "04-execution-microstructure/trader-taxonomy-zero-sum-and-dealer-spread-economics.md"),
     ("Futile Traders", "04-execution-microstructure/trader-taxonomy-zero-sum-and-dealer-spread-economics.md"),
     ("qtmath", "06-research-systems/open-source-quant-projects-landscape.md"),
+    ("Gann Swing Chart", "09-indicators-factors/gann-swing-chart-and-pivot-breakout.md"),
+    ("Gann Swing", "09-indicators-factors/gann-swing-chart-and-pivot-breakout.md"),
+    ("HiLo Activator", "09-indicators-factors/gann-swing-chart-and-pivot-breakout.md"),
     # High-signal unambiguous Chinese quant terms
     ("幸存者偏差", "03-backtesting-validation/point-in-time-and-corporate-actions.md"),
     ("动态前复权", "03-backtesting-validation/point-in-time-and-corporate-actions.md"),
@@ -376,6 +379,7 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("功利型交易者", "04-execution-microstructure/trader-taxonomy-zero-sum-and-dealer-spread-economics.md"),
     ("徒劳型交易者", "04-execution-microstructure/trader-taxonomy-zero-sum-and-dealer-spread-economics.md"),
     ("订单预测者", "04-execution-microstructure/trader-taxonomy-zero-sum-and-dealer-spread-economics.md"),
+    ("江恩摆动图", "09-indicators-factors/gann-swing-chart-and-pivot-breakout.md"),
 ]
 
 # Protected inline spans where auto-linking must NEVER touch text
