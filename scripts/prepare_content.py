@@ -304,7 +304,13 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("Neyman Orthogonality", "01-foundations/causal-factor-investing-and-debiased-ml.md"),
     ("Invariant Causal Prediction", "01-foundations/causal-factor-investing-and-debiased-ml.md"),
     ("Backdoor Criterion", "01-foundations/causal-factor-investing-and-debiased-ml.md"),
+    ("CDLENGULFING", "09-indicators-factors/japanese-candlestick-patterns-empirical-and-engineering.md"),
+    ("CDLHAMMER", "09-indicators-factors/japanese-candlestick-patterns-empirical-and-engineering.md"),
+    ("CDLMORNINGSTAR", "09-indicators-factors/japanese-candlestick-patterns-empirical-and-engineering.md"),
+    ("Bar-Clock Aliasing", "09-indicators-factors/japanese-candlestick-patterns-empirical-and-engineering.md"),
     # High-signal unambiguous Chinese quant terms
+    ("日本蜡烛图", "09-indicators-factors/japanese-candlestick-patterns-empirical-and-engineering.md"),
+    ("蜡烛图形态", "09-indicators-factors/japanese-candlestick-patterns-empirical-and-engineering.md"),
     ("幸存者偏差", "03-backtesting-validation/point-in-time-and-corporate-actions.md"),
     ("动态前复权", "03-backtesting-validation/point-in-time-and-corporate-actions.md"),
     ("未来函数", "03-backtesting-validation/twelve-backtest-pitfalls.md"),
