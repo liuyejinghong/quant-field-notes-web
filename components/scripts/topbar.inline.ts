@@ -15,7 +15,7 @@ function formatCompactCount(n: number): string {
 
 function syncActiveTopNav() {
   const slug = document.body.getAttribute("data-slug") || "index"
-  const links = document.querySelectorAll<HTMLAnchorElement>(".qfn-nav-pill a[data-match-prefix]")
+  const links = document.querySelectorAll<HTMLAnchorElement>(".qfn-topbar a[data-match-prefix]")
   for (const link of links) {
     const prefix = link.getAttribute("data-match-prefix") || ""
     const isActive =

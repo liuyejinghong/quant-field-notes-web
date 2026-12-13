@@ -1,6 +1,7 @@
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "../components/types"
 import { FullSlug, pathToRoot, resolveRelative } from "../util/path"
 import { SITE_META } from "../../site.meta"
+import { SITE_RELEASE } from "../../site.release"
 // @ts-ignore
 import themeInitScript from "./scripts/theme-init.inline"
 // @ts-ignore
@@ -10,37 +11,72 @@ const TopBar: QuartzComponent = (props: QuartzComponentProps) => {
   const { fileData } = props
   const currentSlug = (fileData.slug ?? "index") as FullSlug
   const homeHref = pathToRoot(currentSlug)
+  const changelogHref = resolveRelative(currentSlug, "changelog" as FullSlug)
+  const isChangelog = currentSlug === "changelog"
+  const releaseTitle = SITE_RELEASE.updatedDate
+    ? `当前版本 ${SITE_RELEASE.version} · 更新于 ${SITE_RELEASE.updatedDate}（点击查看更新日志）`
+    : `当前版本 ${SITE_RELEASE.version}（点击查看更新日志）`
 
   return (
     <div class="qfn-topbar" role="banner">
       <div class="qfn-topbar-inner">
-        <a class="qfn-brand" href={homeHref} aria-label="Quant Field Notes 首页">
-          <span class="qfn-brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
-              <rect
-                x="2.5"
-                y="2.5"
-                width="19"
-                height="19"
-                rx="5.5"
-                stroke="currentColor"
-                stroke-width="1.75"
-              />
-              <path
-                d="M7 14.5L10.3 11L13.1 13.4L17 8.8"
-                stroke="currentColor"
-                stroke-width="1.75"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-              <circle cx="17" cy="8.8" r="1.4" fill="currentColor" />
+        <div class="qfn-brand-group">
+          <a class="qfn-brand" href={homeHref} aria-label="Quant Field Notes 首页">
+            <span class="qfn-brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+                <rect
+                  x="2.5"
+                  y="2.5"
+                  width="19"
+                  height="19"
+                  rx="5.5"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                />
+                <path
+                  d="M7 14.5L10.3 11L13.1 13.4L17 8.8"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle cx="17" cy="8.8" r="1.4" fill="currentColor" />
+              </svg>
+            </span>
+            <span class="qfn-brand-text">
+              <strong>{SITE_META.brandPrimary}</strong>
+              <span>{SITE_META.brandSecondary}</span>
+            </span>
+          </a>
+
+          <a
+            class={`qfn-version-pill${isChangelog ? " is-active" : ""}`}
+            href={changelogHref}
+            data-match-prefix="changelog"
+            aria-current={isChangelog ? "page" : undefined}
+            aria-label={releaseTitle}
+            title={releaseTitle}
+          >
+            <svg
+              class="qfn-version-icon"
+              viewBox="0 0 24 24"
+              width="13"
+              height="13"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+              <path d="M12 7v5l3 2" />
             </svg>
-          </span>
-          <span class="qfn-brand-text">
-            <strong>{SITE_META.brandPrimary}</strong>
-            <span>{SITE_META.brandSecondary}</span>
-          </span>
-        </a>
+            <span class="qfn-version-tag">{SITE_RELEASE.version}</span>
+            <span class="qfn-version-label">更新日志</span>
+          </a>
+        </div>
 
         <nav class="qfn-nav-pill" aria-label="主导航">
           {SITE_META.navLinks.map((item) => {

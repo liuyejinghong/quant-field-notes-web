@@ -3,7 +3,7 @@ import { SITE_META } from "../../site.meta"
 
 const SidebarBadge: QuartzComponent = ({ allFiles }: QuartzComponentProps) => {
   const cardCount = allFiles.filter(
-    (f) => f.slug && f.slug !== "index" && !f.slug.endsWith("/index"),
+    (f) => f.slug && f.slug !== "index" && f.slug !== "changelog" && !f.slug.endsWith("/index"),
   ).length
 
   return (

@@ -8,6 +8,9 @@ function buildSourceUrl(slug: string | undefined): string {
   if (!slug || slug === "index") {
     return `${SITE_META.github.url}#readme`
   }
+  if (slug === "changelog") {
+    return `${base}/CHANGELOG.md`
+  }
   if (slug.endsWith("/index")) {
     const dir = slug.slice(0, -"/index".length)
     return `${SITE_META.github.url}/tree/${SITE_META.github.branch}/kb/${dir}`
@@ -19,6 +22,7 @@ const ArticleActions: QuartzComponent = ({ fileData }: QuartzComponentProps) => 
   const slug = fileData.slug
   const sourceUrl = buildSourceUrl(slug)
   const isHome = !slug || slug === "index"
+  const isChangelog = slug === "changelog"
 
   return (
     <div class="qfn-article-actions" role="group" aria-label="页面快捷操作">
@@ -77,7 +81,7 @@ const ArticleActions: QuartzComponent = ({ fileData }: QuartzComponentProps) => 
           <line x1="8" y1="13" x2="16" y2="13" />
           <line x1="8" y1="17" x2="13" y2="17" />
         </svg>
-        <span>{isHome ? "AI Agent 开源仓库" : "Markdown 源码"}</span>
+        <span>{isHome ? "AI Agent 开源仓库" : isChangelog ? "CHANGELOG 源码" : "Markdown 源码"}</span>
       </a>
     </div>
   )

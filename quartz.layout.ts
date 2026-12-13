@@ -36,6 +36,7 @@ export const defaultContentPageLayout: PageLayout = {
       title: "知识主题导航",
       folderDefaultState: "collapsed",
       folderClickBehavior: "link",
+      filterFn: (node) => node.slugSegment !== "tags" && node.slugSegment !== "changelog",
       sortFn: (a, b) => {
         if (a.isFolder && b.isFolder) {
           return a.slugSegment.localeCompare(b.slugSegment, undefined, {
@@ -99,6 +100,7 @@ export const defaultListPageLayout: PageLayout = {
       title: "知识主题导航",
       folderDefaultState: "collapsed",
       folderClickBehavior: "link",
+      filterFn: (node) => node.slugSegment !== "tags" && node.slugSegment !== "changelog",
       sortFn: (a, b) => {
         if (a.isFolder && b.isFolder) {
           return a.slugSegment.localeCompare(b.slugSegment, undefined, {

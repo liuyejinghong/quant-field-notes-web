@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import shutil
+import subprocess
 import unicodedata
 from pathlib import Path
 
@@ -639,13 +641,343 @@ def autolink_card(md_path: Path, patterns: list[tuple[str, re.Pattern[str], Path
     return injected
 
 
-def build_homepage(src_root: Path, out_dir: Path) -> None:
-    total_cards = sum(1 for p in out_dir.rglob("*.md") if p.name != "index.md")
+SEMVER_RE = re.compile(r"^v(\d+)\.(\d+)\.(\d+)$")
+CHANGELOG_HEADING_RE = re.compile(r"^##\s+(.+?)\s*$")
+DATE_RE = re.compile(r"\b(\d{4}-\d{2}-\d{2})\b")
+CARD_CODE_RE = re.compile(r"`([a-z0-9][a-z0-9-]+)`")
+
+
+def _parse_semver(tag: str | None) -> tuple[int, int, int] | None:
+    if not tag:
+        return None
+    m = SEMVER_RE.match(tag.strip())
+    if not m:
+        return None
+    return (int(m.group(1)), int(m.group(2)), int(m.group(3)))
+
+
+def load_card_index(src_root: Path) -> dict[str, tuple[str, str]]:
+    """Map card_id -> (title, relative_path_inside_kb)."""
+    index_path = src_root / "index.json"
+    result: dict[str, tuple[str, str]] = {}
+    if index_path.exists():
+        try:
+            raw = json.loads(index_path.read_text(encoding="utf-8"))
+            cards = raw.get("cards") if isinstance(raw, dict) else raw
+            if isinstance(cards, list):
+                for item in cards:
+                    if not isinstance(item, dict):
+                        continue
+                    cid = str(item.get("id", "")).strip()
+                    title = str(item.get("title", "")).strip()
+                    rel = str(item.get("path", "")).strip()
+                    if rel.startswith("kb/"):
+                        rel = rel[3:]
+                    if cid and title and rel:
+                        result[cid] = (title, rel)
+                if result:
+                    return result
+        except Exception:
+            pass
+
+    kb_src = src_root / "kb"
+    if kb_src.exists():
+        for p in sorted(kb_src.rglob("*.md")):
+            txt = p.read_text(encoding="utf-8")
+            m_id = re.search(r'^id:\s*"?([^"\n]+)"?$', txt, re.M)
+            m_t = re.search(r'^title:\s*"?(.+?)"?$', txt, re.M)
+            if m_id and m_t:
+                result[m_id.group(1).strip()] = (
+                    m_t.group(1).strip(),
+                    p.relative_to(kb_src).as_posix(),
+                )
+    return result
+
+
+def short_card_title(title: str) -> str:
+    """Shorten long subtitle titles for compact homepage changelog display."""
+    for sep in ("：", ": "):
+        if sep in title:
+            head = title.split(sep, 1)[0].strip()
+            if len(head) >= 4:
+                return head
+    return title
+
+
+def linkify_card_ids(
+    text: str,
+    card_index: dict[str, tuple[str, str]],
+    *,
+    compact: bool = False,
+) -> str:
+    def _repl(m: re.Match[str]) -> str:
+        cid = m.group(1)
+        hit = card_index.get(cid)
+        if not hit:
+            return m.group(0)
+        title, rel_path = hit
+        label = short_card_title(title) if compact else title
+        return f"[{label}]({rel_path})"
+
+    return CARD_CODE_RE.sub(_repl, text)
+
+
+def detect_git_release(src_root: Path) -> tuple[str | None, str | None]:
+    """Read latest semver tag (vX.Y.Z) and latest commit date from upstream git repo."""
+    latest_tag: str | None = None
+    latest_date: str | None = None
+    try:
+        tags_out = subprocess.run(
+            ["git", "-C", str(src_root), "tag", "--list", "v*"],
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        if tags_out.returncode == 0:
+            parsed: list[tuple[tuple[int, int, int], str]] = []
+            for line in tags_out.stdout.splitlines():
+                tag = line.strip()
+                ver = _parse_semver(tag)
+                if ver is not None:
+                    parsed.append((ver, tag))
+            if parsed:
+                parsed.sort()
+                latest_tag = parsed[-1][1]
+        date_out = subprocess.run(
+            ["git", "-C", str(src_root), "log", "-1", "--format=%cs"],
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        if date_out.returncode == 0 and DATE_RE.match(date_out.stdout.strip()):
+            latest_date = date_out.stdout.strip()
+    except Exception:
+        pass
+    return latest_tag, latest_date
+
+
+def parse_changelog_sections(changelog_text: str) -> list[dict[str, object]]:
+    sections: list[dict[str, object]] = []
+    current: dict[str, object] | None = None
+    for raw_line in changelog_text.splitlines():
+        m_h = CHANGELOG_HEADING_RE.match(raw_line)
+        if m_h:
+            heading = m_h.group(1).strip()
+            ver_token = heading.split("·", 1)[0].split("（", 1)[0].strip()
+            ver_str = ver_token if (ver_token == "Unreleased" or _parse_semver(ver_token)) else ""
+            m_d = DATE_RE.search(heading)
+            current = {
+                "raw_heading": heading,
+                "version": ver_str,
+                "date": m_d.group(1) if m_d else "",
+                "bullets": [],
+            }
+            sections.append(current)
+            continue
+        if current is not None and raw_line.lstrip().startswith("- "):
+            bullets = current["bullets"]
+            assert isinstance(bullets, list)
+            bullets.append(raw_line.lstrip()[2:].strip())
+    return sections
+
+
+def resolve_release_data(
+    src_root: Path, total_cards: int
+) -> tuple[dict[str, object], list[dict[str, object]]]:
+    changelog_path = src_root / "CHANGELOG.md"
+    changelog_text = changelog_path.read_text(encoding="utf-8") if changelog_path.exists() else ""
+    sections = parse_changelog_sections(changelog_text)
+    git_tag, git_date = detect_git_release(src_root)
+
+    doc_versions: list[tuple[tuple[int, int, int], str]] = []
+    for sec in sections:
+        ver_str = str(sec["version"])
+        ver_t = _parse_semver(ver_str)
+        if ver_t is not None:
+            doc_versions.append((ver_t, ver_str))
+    doc_versions.sort()
+    doc_latest_tag = doc_versions[-1][1] if doc_versions else None
+
+    git_ver = _parse_semver(git_tag)
+    doc_ver = _parse_semver(doc_latest_tag)
+    if git_ver and (not doc_ver or git_ver >= doc_ver):
+        display_version = git_tag or "v1.0.0"
+    elif doc_latest_tag:
+        display_version = doc_latest_tag
+    else:
+        display_version = "v1.0.0"
+
+    has_unreleased = False
+    resolved_sections: list[dict[str, object]] = []
+    for idx, sec in enumerate(sections):
+        ver_str = str(sec["version"])
+        sec_date = str(sec["date"]) or (git_date or "")
+        raw_heading = str(sec["raw_heading"])
+        bullets = list(sec["bullets"])  # type: ignore[arg-type]
+
+        if idx == 0 and ver_str == "Unreleased":
+            if git_ver and (not doc_ver or git_ver > doc_ver):
+                # Daily patch release already tagged this increment
+                display_heading = f"{git_tag} · {sec_date}（{total_cards} 篇）" if sec_date else f"{git_tag}（{total_cards} 篇）"
+                short_label = f"{git_tag} · {sec_date}" if sec_date else str(git_tag)
+                ver_str = str(git_tag)
+            else:
+                has_unreleased = True
+                display_heading = f"最新动态 · {sec_date}（{total_cards} 篇）" if sec_date else f"最新动态（{total_cards} 篇）"
+                short_label = f"最新动态 · {sec_date}" if sec_date else "最新动态"
+        else:
+            display_heading = raw_heading
+            short_label = f"{ver_str} · {sec_date}" if (ver_str and sec_date) else raw_heading
+
+        resolved_sections.append(
+            {
+                "version": ver_str,
+                "date": sec_date,
+                "display_heading": display_heading,
+                "short_label": short_label,
+                "bullets": bullets,
+            }
+        )
+
+    updated_date = (
+        str(resolved_sections[0]["date"])
+        if resolved_sections and resolved_sections[0]["date"]
+        else (git_date or "")
+    )
+    release_info: dict[str, object] = {
+        "version": display_version,
+        "updatedDate": updated_date,
+        "cardCount": total_cards,
+        "hasUnreleased": has_unreleased,
+    }
+    return release_info, resolved_sections
+
+
+def build_changelog_page(
+    out_dir: Path,
+    card_index: dict[str, tuple[str, str]],
+    release_info: dict[str, object],
+    sections: list[dict[str, object]],
+) -> None:
+    version = str(release_info["version"])
+    updated_date = str(release_info["updatedDate"])
+    total_cards = int(release_info["cardCount"])  # type: ignore[arg-type]
+    meta_date = f" · 最近更新：**{updated_date}**" if updated_date else ""
+
+    lines = [
+        "---",
+        'title: "更新日志"',
+        f'description: "Quant Field Notes 版本演进与持续更新记录（当前 {version}，收录 {total_cards} 篇）：新增卡片、内容优化、合并去重与工具架构升级。"',
+        "---",
+        "",
+        f"> 当前版本：**`{version}`** · 全库收录 **{total_cards} 篇**{meta_date}",
+        ">",
+        "> 这里只记录面向读者的精简版本动态：**新增了什么卡、优化了什么卡、合并了什么卡，以及架构与工具升级**。每张卡片均可鼠标悬停预览或点击直达；完整工程审计流水与发版记录见 [GitHub LOG.md](https://github.com/liuyejinghong/quant-field-notes/blob/main/LOG.md) 与 [GitHub Releases](https://github.com/liuyejinghong/quant-field-notes/releases)。",
+        "",
+    ]
+
+    for sec in sections:
+        lines.append(f"## {sec['display_heading']}")
+        lines.append("")
+        for bullet in sec["bullets"]:  # type: ignore[union-attr]
+            lines.append(f"- {linkify_card_ids(str(bullet), card_index, compact=False)}")
+        lines.append("")
+
+    (out_dir / "changelog.md").write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
+
+
+def build_homepage_updates_lines(
+    release_info: dict[str, object],
+    sections: list[dict[str, object]],
+    card_index: dict[str, tuple[str, str]],
+) -> list[str]:
+    if not sections:
+        return []
+    version = str(release_info["version"])
+    updated_date = str(release_info["updatedDate"])
+    total_cards = int(release_info["cardCount"])  # type: ignore[arg-type]
+    meta_text = f"{total_cards} 篇 · 更新于 {updated_date}" if updated_date else f"{total_cards} 篇"
+
+    lines = [
+        '<div class="qfn-updates-card">',
+        '<div class="qfn-updates-head">',
+        '<div class="qfn-updates-head-left">',
+        '<svg class="qfn-updates-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /><path d="M12 7v5l3 2" /></svg>',
+        '<span class="qfn-updates-title">最近更新</span>',
+        f'<span class="qfn-updates-ver"><span class="qfn-updates-dot" aria-hidden="true"></span>{version}</span>',
+        f'<span class="qfn-updates-meta">{meta_text}</span>',
+        "</div>",
+        '<div class="qfn-updates-head-right">',
+        "",
+        "[完整更新日志 →](changelog.md)",
+        "",
+        "</div>",
+        "</div>",
+        '<div class="qfn-updates-body">',
+    ]
+
+    # Show at most top 2 release groups and up to 4 concise bullet lines total
+    remaining_bullets = 4
+    for sec in sections[:2]:
+        if remaining_bullets <= 0:
+            break
+        sec_bullets = list(sec["bullets"])[: min(2, remaining_bullets)]  # type: ignore[arg-type]
+        if not sec_bullets:
+            continue
+        lines.append('<div class="qfn-updates-group">')
+        lines.append(f'<div class="qfn-updates-group-label">{sec["short_label"]}</div>')
+        lines.append("")
+        for bullet in sec_bullets:
+            lines.append(f"- {linkify_card_ids(str(bullet), card_index, compact=True)}")
+        lines.append("")
+        lines.append("</div>")
+        remaining_bullets -= len(sec_bullets)
+
+    lines.extend(["</div>", "</div>"])
+    return lines
+
+
+def write_release_meta_ts(meta_out: Path, release_info: dict[str, object]) -> None:
+    content = "\n".join(
+        [
+            "// Auto-generated at build time by scripts/prepare_content.py",
+            "export interface SiteReleaseMeta {",
+            "  version: string",
+            "  updatedDate: string",
+            "  cardCount: number",
+            "  hasUnreleased: boolean",
+            "}",
+            "",
+            "export const SITE_RELEASE: SiteReleaseMeta = {",
+            f'  version: {json.dumps(str(release_info["version"]), ensure_ascii=False)},',
+            f'  updatedDate: {json.dumps(str(release_info["updatedDate"]), ensure_ascii=False)},',
+            f'  cardCount: {int(release_info["cardCount"])},',
+            f'  hasUnreleased: {"true" if release_info["hasUnreleased"] else "false"},',
+            "}",
+            "",
+        ]
+    )
+    meta_out.parent.mkdir(parents=True, exist_ok=True)
+    meta_out.write_text(content, encoding="utf-8")
+
+
+def build_homepage(
+    src_root: Path,
+    out_dir: Path,
+    card_index: dict[str, tuple[str, str]],
+    release_info: dict[str, object],
+    sections: list[dict[str, object]],
+) -> None:
+    total_cards = sum(
+        1 for p in out_dir.rglob("*.md") if p.name not in {"index.md", "changelog.md"}
+    )
     domain_rows: list[str] = []
     for dom, (zh, desc, _en) in DOMAIN_META.items():
         dom_dir = out_dir / dom
         cnt = sum(1 for p in dom_dir.rglob("*.md") if p.name != "index.md") if dom_dir.exists() else 0
         domain_rows.append(f"| [**{zh}**]({dom}/index.md) | {desc} | {cnt} 篇 |")
+
+    updates_lines = build_homepage_updates_lines(release_info, sections, card_index)
 
     content = "\n".join(
         [
@@ -659,6 +991,8 @@ def build_homepage(src_root: Path, out_dir: Path) -> None:
             f"> 这里收录了 **{total_cards} 篇**经过去水提纯的量化实战笔记，涵盖从数理基础、指标因子、多资产策略到盘口执行、风控仓位与历史暴雷复盘的完整链路。每一篇都不只讲“原理怎么赚”，更重点写清**失效条件、反面证据与实盘暗坑**。",
             ">",
             "> 🤖 **想让你的 AI 编程/研究助手也拥有这套记忆？** 配套开源提供 **[AI Agent 外挂版（GitHub）](https://github.com/liuyejinghong/quant-field-notes)**，支持 Claude Code、Antigravity、Cursor、Codex 30 秒接入、按需检索不爆上下文。",
+            "",
+            *updates_lines,
             "",
             "---",
             "",
@@ -850,6 +1184,11 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", required=True, help="Path to upstream quant-field-notes repo")
     parser.add_argument("--out", required=True, help="Path to Quartz content/ output directory")
+    parser.add_argument(
+        "--meta-out",
+        default=None,
+        help="Optional path to write generated site.release.ts for TopBar version pill",
+    )
     args = parser.parse_args()
 
     src_root = Path(args.source).resolve()
@@ -890,9 +1229,14 @@ def main() -> int:
             total_links += n
             linked_cards += 1
 
-    # 3. Generate root homepage and 9 domain index pages
-    build_homepage(src_root, out_dir)
+    # 3. Generate changelog, root homepage, release metadata, and 9 domain index pages
+    card_index = load_card_index(src_root)
+    release_info, changelog_sections = resolve_release_data(src_root, copied)
+    build_changelog_page(out_dir, card_index, release_info, changelog_sections)
+    build_homepage(src_root, out_dir, card_index, release_info, changelog_sections)
     build_domain_indexes(out_dir)
+    if args.meta_out:
+        write_release_meta_ts(Path(args.meta_out).resolve(), release_info)
 
     # 4. Verify zero broken relative links & zero CommonMark bold flanking bugs
     broken = verify_links(out_dir)
@@ -908,7 +1252,7 @@ def main() -> int:
         raise SystemExit(f"Failed CommonMark bold verification ({len(bold_bugs)} issues)")
 
     print(
-        f"Prepared {copied} cards + 10 index pages in {out_dir} | "
+        f"Prepared {copied} cards + 10 index pages + changelog ({release_info['version']}) in {out_dir} | "
         f"Auto-linked {total_links} first-occurrence concepts across {linked_cards} cards | "
         f"0 broken links | 0 CommonMark bold bugs."
     )
