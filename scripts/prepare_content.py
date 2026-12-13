@@ -426,6 +426,17 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("Macrosynergy", "06-research-systems/pit-macro-quantamental-state-variables-jpmaqs.md"),
     ("Effort vs Result", "09-indicators-factors/wyckoff-methodology-quantitative-formalization.md"),
     ("Selling Climax", "09-indicators-factors/wyckoff-methodology-quantitative-formalization.md"),
+    ("Strongly Typed GP", "09-indicators-factors/typed-gp-and-multiobjective-alpha-mining.md"),
+    ("STGP", "09-indicators-factors/typed-gp-and-multiobjective-alpha-mining.md"),
+    ("NSGA-II", "09-indicators-factors/typed-gp-and-multiobjective-alpha-mining.md"),
+    ("AutoAlpha", "09-indicators-factors/typed-gp-and-multiobjective-alpha-mining.md"),
+    ("PySR", "09-indicators-factors/typed-gp-and-multiobjective-alpha-mining.md"),
+    ("Path Signatures", "09-indicators-factors/high-dimensional-financial-feature-extraction.md"),
+    ("MODWT", "09-indicators-factors/high-dimensional-financial-feature-extraction.md"),
+    ("tsfresh", "09-indicators-factors/high-dimensional-financial-feature-extraction.md"),
+    ("catch22", "09-indicators-factors/high-dimensional-financial-feature-extraction.md"),
+    ("WorldQuant BRAIN", "06-research-systems/alpha-factory-institutions-and-open-source-benchmarks.md"),
+    ("OpenSourceAP", "06-research-systems/alpha-factory-institutions-and-open-source-benchmarks.md"),
     # High-signal unambiguous Chinese quant terms
     ("交易日历", "06-research-systems/market-data-ingestion-lob-sync-and-trading-calendars.md"),
     ("特征同源", "06-research-systems/market-data-ingestion-lob-sync-and-trading-calendars.md"),
@@ -654,6 +665,13 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("威科夫", "09-indicators-factors/wyckoff-methodology-quantitative-formalization.md"),
     ("艾略特波浪", "09-indicators-factors/elliott-wave-and-fibonacci-empirical-falsification.md"),
     ("斐波那契回撤", "09-indicators-factors/elliott-wave-and-fibonacci-empirical-falsification.md"),
+    ("强类型遗传规划", "09-indicators-factors/typed-gp-and-multiobjective-alpha-mining.md"),
+    ("抗树膨胀", "09-indicators-factors/typed-gp-and-multiobjective-alpha-mining.md"),
+    ("路径签名", "09-indicators-factors/high-dimensional-financial-feature-extraction.md"),
+    ("已实现半方差", "09-indicators-factors/high-dimensional-financial-feature-extraction.md"),
+    ("因子生命周期", "06-research-systems/alpha-factory-factor-lifecycle-and-dynamic-weighting.md"),
+    ("因子池治理", "06-research-systems/alpha-factory-factor-lifecycle-and-dynamic-weighting.md"),
+    ("开源因子基准", "06-research-systems/alpha-factory-institutions-and-open-source-benchmarks.md"),
 ]
 
 # Protected inline spans where auto-linking must NEVER touch text
