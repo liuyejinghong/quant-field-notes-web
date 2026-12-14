@@ -447,6 +447,16 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("TD Sequential", "09-indicators-factors/retail-trap-indicators-audit-zigzag-td-harmonics.md"),
     ("TimesFM", "06-research-systems/time-series-foundation-models-chronos-timesfm-in-quant.md"),
     ("Chronos-2", "06-research-systems/time-series-foundation-models-chronos-timesfm-in-quant.md"),
+    ("Non-Display", "06-research-systems/hft-market-data-hierarchy-sip-direct-feeds-and-source-economics.md"),
+    ("OPRA", "06-research-systems/hft-market-data-hierarchy-sip-direct-feeds-and-source-economics.md"),
+    ("Raw-First", "06-research-systems/hft-market-data-capture-recorder-and-open-source-collectors.md"),
+    ("cryptofeed", "06-research-systems/hft-market-data-capture-recorder-and-open-source-collectors.md"),
+    ("tardis-machine", "06-research-systems/hft-market-data-capture-recorder-and-open-source-collectors.md"),
+    ("SO_TIMESTAMPING", "06-research-systems/hft-market-data-capture-recorder-and-open-source-collectors.md"),
+    ("linuxptp", "06-research-systems/hft-capture-capacity-network-hardware-and-clock-sync.md"),
+    ("Tickerplant", "06-research-systems/tiered-market-data-storage-tco-and-utilization-pipeline.md"),
+    ("Cloudflare R2", "06-research-systems/tiered-market-data-storage-tco-and-utilization-pipeline.md"),
+    ("Backblaze B2", "06-research-systems/tiered-market-data-storage-tco-and-utilization-pipeline.md"),
     # High-signal unambiguous Chinese quant terms
     ("交易日历", "06-research-systems/market-data-ingestion-lob-sync-and-trading-calendars.md"),
     ("特征同源", "06-research-systems/market-data-ingestion-lob-sync-and-trading-calendars.md"),
@@ -689,6 +699,8 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("吸收率", "09-indicators-factors/indicator-signal-engineering-and-regime-blending.md"),
     ("超额债券溢价", "09-indicators-factors/indicator-signal-engineering-and-regime-blending.md"),
     ("事后业绩归因", "05-risk-portfolio/ex-post-performance-and-factor-attribution-brinson-barra.md"),
+    ("分层存储", "06-research-systems/tiered-market-data-storage-tco-and-utilization-pipeline.md"),
+    ("微突发", "06-research-systems/hft-capture-capacity-network-hardware-and-clock-sync.md"),
 ]
 
 # Protected inline spans where auto-linking must NEVER touch text
