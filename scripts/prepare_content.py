@@ -437,6 +437,16 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("catch22", "09-indicators-factors/high-dimensional-financial-feature-extraction.md"),
     ("WorldQuant BRAIN", "06-research-systems/alpha-factory-institutions-and-open-source-benchmarks.md"),
     ("OpenSourceAP", "06-research-systems/alpha-factory-institutions-and-open-source-benchmarks.md"),
+    ("TOST", "03-backtesting-validation/automated-leakage-property-and-paper-live-testing.md"),
+    ("QuickCheck", "03-backtesting-validation/automated-leakage-property-and-paper-live-testing.md"),
+    ("Absorption Ratio", "09-indicators-factors/indicator-signal-engineering-and-regime-blending.md"),
+    ("Rule 13e-4", "02-strategies/equities/odd-lot-tender-offer-arbitrage-and-rule-13e4.md"),
+    ("Brinson-Fachler", "05-risk-portfolio/ex-post-performance-and-factor-attribution-brinson-barra.md"),
+    ("talib.stream", "09-indicators-factors/indicator-libraries-streaming-parity-and-numerical-audit.md"),
+    ("talipp", "09-indicators-factors/indicator-libraries-streaming-parity-and-numerical-audit.md"),
+    ("TD Sequential", "09-indicators-factors/retail-trap-indicators-audit-zigzag-td-harmonics.md"),
+    ("TimesFM", "06-research-systems/time-series-foundation-models-chronos-timesfm-in-quant.md"),
+    ("Chronos-2", "06-research-systems/time-series-foundation-models-chronos-timesfm-in-quant.md"),
     # High-signal unambiguous Chinese quant terms
     ("交易日历", "06-research-systems/market-data-ingestion-lob-sync-and-trading-calendars.md"),
     ("特征同源", "06-research-systems/market-data-ingestion-lob-sync-and-trading-calendars.md"),
@@ -672,6 +682,13 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("因子生命周期", "06-research-systems/alpha-factory-factor-lifecycle-and-dynamic-weighting.md"),
     ("因子池治理", "06-research-systems/alpha-factory-factor-lifecycle-and-dynamic-weighting.md"),
     ("开源因子基准", "06-research-systems/alpha-factory-institutions-and-open-source-benchmarks.md"),
+    ("零股要约", "02-strategies/equities/odd-lot-tender-offer-arbitrage-and-rule-13e4.md"),
+    ("夹缝市场", "06-research-systems/capacity-constrained-niche-markets-and-small-capital-edge.md"),
+    ("前缀截断", "03-backtesting-validation/automated-leakage-property-and-paper-live-testing.md"),
+    ("置信序列", "03-backtesting-validation/automated-leakage-property-and-paper-live-testing.md"),
+    ("吸收率", "09-indicators-factors/indicator-signal-engineering-and-regime-blending.md"),
+    ("超额债券溢价", "09-indicators-factors/indicator-signal-engineering-and-regime-blending.md"),
+    ("事后业绩归因", "05-risk-portfolio/ex-post-performance-and-factor-attribution-brinson-barra.md"),
 ]
 
 # Protected inline spans where auto-linking must NEVER touch text
