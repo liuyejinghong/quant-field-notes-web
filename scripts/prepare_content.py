@@ -1125,6 +1125,25 @@ def write_release_meta_ts(meta_out: Path, release_info: dict[str, object]) -> No
     meta_out.write_text(content, encoding="utf-8")
 
 
+def build_styles_page(src_root: Path, out_dir: Path) -> bool:
+    styles_src = src_root / "STYLES.md"
+    if not styles_src.exists():
+        return False
+    raw = styles_src.read_text(encoding="utf-8")
+    body = re.sub(r"^\s*#\s+[^\n]+\n+", "", raw, count=1)
+    # In Quartz content/, kb/01-... lives directly at 01-...
+    body = re.sub(r"\]\(kb/", "](", body)
+    content = (
+        "---\n"
+        'title: "量化流派与实战路线图"\n'
+        'description: "按 9 大量化流派与实战路线（全栈系统工程、多因子 EMN、指标工具箱、统套事件、CTA 宏观、做市执行、期权波动率、加密与预测市场、固收利率）串联全库原子卡片的逻辑视图。"\n'
+        "---\n\n"
+        + body
+    )
+    (out_dir / "styles.md").write_text(content, encoding="utf-8")
+    return True
+
+
 def build_homepage(
     src_root: Path,
     out_dir: Path,
@@ -1133,7 +1152,7 @@ def build_homepage(
     sections: list[dict[str, object]],
 ) -> None:
     total_cards = sum(
-        1 for p in out_dir.rglob("*.md") if p.name not in {"index.md", "changelog.md"}
+        1 for p in out_dir.rglob("*.md") if p.name not in {"index.md", "changelog.md", "styles.md"}
     )
     domain_rows: list[str] = []
     for dom, (zh, desc, _en) in DOMAIN_META.items():
@@ -1208,7 +1227,10 @@ def build_homepage(
             "",
             "---",
             "",
-            "## 九大知识主题导航",
+            "## 九大知识主题导航（按研发职能层）",
+            "",
+            "> **双视图导航**：下表按**研发职能层**正交划分（适合写回测/风控/执行时按阶段精准查漏）；如果你想按**量化流派**从头到尾系统精读，请直接打开 **[🧭 量化流派与实战路线图（9 大路线）](styles.md)**：",
+            "> [1. 全栈系统工程](styles.md#track-1-systems-engineering) · [2. 多因子 / EMN](styles.md#track-2-alpha-factors-emn) · [3. 指标与避雷](styles.md#track-3-indicators-technicals) · [4. 统套与事件驱动](styles.md#track-4-statarb-event-driven) · [5. CTA 与系统宏观](styles.md#track-5-cta-macro) · [6. 做市与最优执行](styles.md#track-6-market-making-execution) · [7. 期权与波动率](styles.md#track-7-options-volatility) · [8. 加密与预测市场](styles.md#track-8-crypto-defi-prediction) · [9. 固收与利率](styles.md#track-9-fixed-income-rates)",
             "",
             "| 主题版块 | 核心内容 | 收录 |",
             "| :--- | :--- | ---: |",
@@ -1393,10 +1415,11 @@ def main() -> int:
             total_links += n
             linked_cards += 1
 
-    # 3. Generate changelog, root homepage, release metadata, and 9 domain index pages
+    # 3. Generate changelog, style roadmap, root homepage, release metadata, and 9 domain index pages
     card_index = load_card_index(src_root)
     release_info, changelog_sections = resolve_release_data(src_root, copied)
     build_changelog_page(out_dir, card_index, release_info, changelog_sections)
+    build_styles_page(src_root, out_dir)
     build_homepage(src_root, out_dir, card_index, release_info, changelog_sections)
     build_domain_indexes(out_dir)
     if args.meta_out:

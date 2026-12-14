@@ -27,6 +27,7 @@ export const SITE_META = {
   },
   navLinks: [
     { label: "总览", slug: "index", matchPrefix: "index" },
+    { label: "流派地图", slug: "styles", matchPrefix: "styles" },
     { label: "策略库", slug: "02-strategies/index", matchPrefix: "02-strategies" },
     { label: "回测验真", slug: "03-backtesting-validation/index", matchPrefix: "03-backtesting-validation" },
     { label: "盘口执行", slug: "04-execution-microstructure/index", matchPrefix: "04-execution-microstructure" },
