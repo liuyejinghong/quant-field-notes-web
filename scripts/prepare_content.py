@@ -900,7 +900,11 @@ def linkify_card_ids(
         label = short_card_title(title) if compact else title
         return f"[{label}]({rel_path})"
 
-    return CARD_CODE_RE.sub(_repl, text)
+    out = CARD_CODE_RE.sub(_repl, text)
+    # Rewrite upstream uppercase root doc links to Quartz lowercase output filenames
+    out = re.sub(r"\]\(STYLES\.md(#[^)]+)?\)", r"](styles.md\1)", out)
+    out = re.sub(r"\]\(CHANGELOG\.md(#[^)]+)?\)", r"](changelog.md\1)", out)
+    return out
 
 
 def detect_git_release(src_root: Path) -> tuple[str | None, str | None]:
@@ -1326,6 +1330,8 @@ def build_domain_indexes(out_dir: Path) -> None:
 
 def verify_links(out_dir: Path) -> list[str]:
     broken: list[str] = []
+    # Build exact-case set so case-insensitive macOS matches Linux CI strictly
+    existing_exact = {f.resolve() for f in out_dir.rglob("*.md")}
     for p in sorted(out_dir.rglob("*.md")):
         txt = p.read_text(encoding="utf-8")
         in_code = False
@@ -1340,7 +1346,8 @@ def verify_links(out_dir: Path) -> list[str]:
                 if raw_t.startswith(("http://", "https://")):
                     continue
                 clean = raw_t.split("#", 1)[0]
-                if not (p.parent / clean).resolve().exists():
+                target = (p.parent / clean).resolve()
+                if target not in existing_exact:
                     broken.append(f"{p.relative_to(out_dir)} -> {raw_t}")
     return broken
 
