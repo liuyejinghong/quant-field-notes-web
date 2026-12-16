@@ -457,6 +457,9 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("Tickerplant", "06-research-systems/tiered-market-data-storage-tco-and-utilization-pipeline.md"),
     ("Cloudflare R2", "06-research-systems/tiered-market-data-storage-tco-and-utilization-pipeline.md"),
     ("Backblaze B2", "06-research-systems/tiered-market-data-storage-tco-and-utilization-pipeline.md"),
+    ("HIP-3", "02-strategies/crypto/crypto-rwa-stock-perp-weekend-oracle-and-arb.md"),
+    ("operlog", "06-research-systems/exchange-matching-engine-architecture.md"),
+    ("viabtc_exchange_server", "06-research-systems/exchange-matching-engine-architecture.md"),
     # High-signal unambiguous Chinese quant terms
     ("交易日历", "06-research-systems/market-data-ingestion-lob-sync-and-trading-calendars.md"),
     ("特征同源", "06-research-systems/market-data-ingestion-lob-sync-and-trading-calendars.md"),
@@ -701,6 +704,8 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("事后业绩归因", "05-risk-portfolio/ex-post-performance-and-factor-attribution-brinson-barra.md"),
     ("分层存储", "06-research-systems/tiered-market-data-storage-tco-and-utilization-pipeline.md"),
     ("微突发", "06-research-systems/hft-capture-capacity-network-hardware-and-clock-sync.md"),
+    ("撮合引擎", "06-research-systems/exchange-matching-engine-architecture.md"),
+    ("组提交", "06-research-systems/exchange-matching-engine-architecture.md"),
 ]
 
 # Protected inline spans where auto-linking must NEVER touch text
