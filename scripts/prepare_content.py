@@ -460,6 +460,14 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("HIP-3", "02-strategies/crypto/crypto-rwa-stock-perp-weekend-oracle-and-arb.md"),
     ("operlog", "06-research-systems/exchange-matching-engine-architecture.md"),
     ("viabtc_exchange_server", "06-research-systems/exchange-matching-engine-architecture.md"),
+    ("Aeron Cluster", "06-research-systems/matching-engine-ha-replication-and-orderbook-structures.md"),
+    ("LMAX Disruptor", "06-research-systems/matching-engine-ha-replication-and-orderbook-structures.md"),
+    ("exchange-core", "06-research-systems/matching-engine-ha-replication-and-orderbook-structures.md"),
+    ("Backstop Liquidator", "04-execution-microstructure/builder-deployed-perp-dex-hip3-oracle-and-liquidity-risks.md"),
+    ("Graphiti", "03-backtesting-validation/llm-backtest-temporal-contamination-and-pit-evaluation.md"),
+    ("AlphaAgent", "09-indicators-factors/llm-evolutionary-alpha-mining-ast-dedup-and-online-fdr.md"),
+    ("R&D-Agent-Quant", "09-indicators-factors/llm-evolutionary-alpha-mining-ast-dedup-and-online-fdr.md"),
+    ("SAFFRON", "09-indicators-factors/llm-evolutionary-alpha-mining-ast-dedup-and-online-fdr.md"),
     # High-signal unambiguous Chinese quant terms
     ("交易日历", "06-research-systems/market-data-ingestion-lob-sync-and-trading-calendars.md"),
     ("特征同源", "06-research-systems/market-data-ingestion-lob-sync-and-trading-calendars.md"),
@@ -706,6 +714,10 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("微突发", "06-research-systems/hft-capture-capacity-network-hardware-and-clock-sync.md"),
     ("撮合引擎", "06-research-systems/exchange-matching-engine-architecture.md"),
     ("组提交", "06-research-systems/exchange-matching-engine-architecture.md"),
+    ("时间污染", "03-backtesting-validation/llm-backtest-temporal-contamination-and-pit-evaluation.md"),
+    ("磁吸效应", "04-execution-microstructure/ashare-limit-up-magnet-effect-queue-and-dragon-tiger.md"),
+    ("龙虎榜", "04-execution-microstructure/ashare-limit-up-magnet-effect-queue-and-dragon-tiger.md"),
+    ("在线 FDR", "09-indicators-factors/llm-evolutionary-alpha-mining-ast-dedup-and-online-fdr.md"),
 ]
 
 # Protected inline spans where auto-linking must NEVER touch text
