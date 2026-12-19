@@ -836,6 +836,12 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("磁吸效应", "04-execution-microstructure/ashare-limit-up-magnet-effect-queue-and-dragon-tiger.md"),
     ("龙虎榜", "04-execution-microstructure/ashare-limit-up-magnet-effect-queue-and-dragon-tiger.md"),
     ("在线 FDR", "09-indicators-factors/llm-evolutionary-alpha-mining-ast-dedup-and-online-fdr.md"),
+    ("Pendle Boros", "02-strategies/crypto/boros-funding-rate-spread-hedging.md"),
+    ("四维选品器", "02-strategies/options-volatility/crypto-options-four-dimensional-selector.md"),
+    ("零空间矩阵", "02-strategies/equities/zero-space-matrix-statistical-arbitrage.md"),
+    ("1inch 限价单", "04-execution-microstructure/onchain-backrun-and-1inch-limit-order-arbitrage.md"),
+    ("24h Roll-Out", "02-strategies/crypto/24h-rollout-display-window-effect.md"),
+    ("APFF", "02-strategies/crypto/apff-adaptive-perpetual-factor-factory.md"),
 ]
 
 # Protected inline spans where auto-linking must NEVER touch text
