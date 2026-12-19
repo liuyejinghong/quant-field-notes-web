@@ -845,6 +845,10 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("23/5 隔夜", "04-execution-microstructure/us-equities-23-5-overnight-market-structure.md"),
     ("订单流拍卖", "04-execution-microstructure/mev-supply-chain-ofa-and-scaling-limits.md"),
     ("Rollup-Boost", "04-execution-microstructure/onchain-ordering-fcfs-fhe-tee.md"),
+    ("GTJA191", "09-indicators-factors/gtja-alpha191-benchmark-and-operator-pitfalls.md"),
+    ("AlphaQCM", "09-indicators-factors/synergistic-rl-alpha-mining-alphagen-alphaqcm-alphagpt.md"),
+    ("北向资金", "09-indicators-factors/ashare-northbound-margin-factors-and-2024-regime-breaks.md"),
+    ("申万 2021", "03-backtesting-validation/ashare-pit-slow-variables-industry-and-universe-pitfalls.md"),
 ]
 
 # Protected inline spans where auto-linking must NEVER touch text
