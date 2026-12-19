@@ -842,6 +842,9 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("1inch 限价单", "04-execution-microstructure/onchain-backrun-and-1inch-limit-order-arbitrage.md"),
     ("24h Roll-Out", "02-strategies/crypto/24h-rollout-display-window-effect.md"),
     ("APFF", "02-strategies/crypto/apff-adaptive-perpetual-factor-factory.md"),
+    ("23/5 隔夜", "04-execution-microstructure/us-equities-23-5-overnight-market-structure.md"),
+    ("订单流拍卖", "04-execution-microstructure/mev-supply-chain-ofa-and-scaling-limits.md"),
+    ("Rollup-Boost", "04-execution-microstructure/onchain-ordering-fcfs-fhe-tee.md"),
 ]
 
 # Protected inline spans where auto-linking must NEVER touch text
