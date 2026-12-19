@@ -526,6 +526,10 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("Target-Date Fund", "02-strategies/multi-asset/fixed-weight-rebalancing-tdf-and-pension-flows.md"),
     ("Zero-Gamma Flip", "04-execution-microstructure/dealer-inventory-identification-gex-vanna-charm.md"),
     ("Russell Reconstitution", "04-execution-microstructure/passive-indexing-reconstitution-elasticity-and-counterparty-ledger.md"),
+    ("LIT Fee Credits", "04-execution-microstructure/perp-dex-market-making-microstructure-and-fee-latency-tradeoff.md"),
+    ("Gossip Priority", "04-execution-microstructure/perp-dex-market-making-microstructure-and-fee-latency-tradeoff.md"),
+    ("Order Priority", "04-execution-microstructure/perp-dex-market-making-microstructure-and-fee-latency-tradeoff.md"),
+    ("Volume Quota", "04-execution-microstructure/perp-dex-market-making-microstructure-and-fee-latency-tradeoff.md"),
     # High-signal unambiguous Chinese quant terms
     ("交易日历", "06-research-systems/market-data-ingestion-lob-sync-and-trading-calendars.md"),
     ("周末跳空", "02-strategies/multi-asset/intraday-seasonality-macro-withdrawal-and-weekend-gaps.md"),
@@ -563,6 +567,7 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("带符号库存", "04-execution-microstructure/dealer-inventory-identification-gex-vanna-charm.md"),
     ("被动指数重构", "04-execution-microstructure/passive-indexing-reconstitution-elasticity-and-counterparty-ledger.md"),
     ("耦合放大系数", "04-execution-microstructure/systematic-cohorts-coupled-flows-and-deleveraging.md"),
+    ("撤单优先权", "04-execution-microstructure/perp-dex-market-making-microstructure-and-fee-latency-tradeoff.md"),
     ("特征同源", "06-research-systems/market-data-ingestion-lob-sync-and-trading-calendars.md"),
     ("策略孵化", "06-research-systems/strategy-incubation-sequential-decay-and-override-accounting.md"),
     ("算法厌恶", "06-research-systems/strategy-incubation-sequential-decay-and-override-accounting.md"),
