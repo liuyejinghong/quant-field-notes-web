@@ -858,6 +858,10 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("自回归扩散", "06-research-systems/autoregressive-diffusion-orderbook-event-generation.md"),
     ("LPPLS", "02-strategies/equities/lppls-bubble-singularity-shorting.md"),
     ("TDA Mapper", "05-risk-portfolio/tda-mapper-clustering-portfolio-construction.md"),
+    ("Fallen Angels", "02-strategies/fixed-income/fallen-angels-hy-forced-selling-and-etf-implementation.md"),
+    ("Triangulated Stat Arb", "02-strategies/equities/triangulated-stat-arb-portfolio-of-mispriced-legs.md"),
+    ("横截面期权波动率因子", "02-strategies/options-volatility/cross-underlying-option-vol-premia-and-equity-option-factors.md"),
+    ("加密永续 Stat Arb", "02-strategies/crypto/crypto-stat-arb-features-ic-decay-and-combination.md"),
 ]
 
 # Protected inline spans where auto-linking must NEVER touch text
