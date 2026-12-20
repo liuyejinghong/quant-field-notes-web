@@ -37,5 +37,5 @@ cd _quartz && npm ci && npx quartz build --serve
 
 ## License
 
-- 本仓库构建脚本与配置：[MIT License](LICENSE)
+- 本仓库构建脚本与配置：[MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE)
 - 上游知识卡内容遵循 [`quant-field-notes`](https://github.com/liuyejinghong/quant-field-notes) 原协议（CC BY 4.0）
