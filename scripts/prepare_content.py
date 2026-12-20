@@ -853,6 +853,11 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("Rewind 尾部对冲", "02-strategies/options-volatility/option-sizing-tail-hedge-and-hedging-cost.md"),
     ("Shadow Theta", "02-strategies/options-volatility/vol-term-structure-events-shadow-theta-and-futures-gamma.md"),
     ("概率凯利", "05-risk-portfolio/probabilistic-kelly-withdrawals-and-skew-pricing.md"),
+    ("magic-trace", "06-research-systems/jane-street-performance-engineering-profiling-allocators-and-message-bus.md"),
+    ("惊群重连", "07-postmortems-cases/case-network-partition-six-bugs-and-thundering-herd.md"),
+    ("自回归扩散", "06-research-systems/autoregressive-diffusion-orderbook-event-generation.md"),
+    ("LPPLS", "02-strategies/equities/lppls-bubble-singularity-shorting.md"),
+    ("TDA Mapper", "05-risk-portfolio/tda-mapper-clustering-portfolio-construction.md"),
 ]
 
 # Protected inline spans where auto-linking must NEVER touch text
