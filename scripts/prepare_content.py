@@ -114,6 +114,7 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("CSCV", "03-backtesting-validation/overfitting-six-layer-audit.md"),
     ("PBO", "03-backtesting-validation/overfitting-six-layer-audit.md"),
     ("Hansen SPA", "03-backtesting-validation/overfitting-six-layer-audit.md"),
+    ("Hansen-Hodrick", "01-foundations/overlapping-horizon-ic-hac-and-hansen-hodrick.md"),
     ("Purged K-Fold", "03-backtesting-validation/walk-forward-and-cpcv.md"),
     ("CPCV", "03-backtesting-validation/walk-forward-and-cpcv.md"),
     ("Trade Autopsy", "03-backtesting-validation/trade-loss-forensics.md"),
@@ -702,8 +703,8 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("有效价差", "04-execution-microstructure/slippage-decomposition-tca.md"),
     ("已实现价差", "04-execution-microstructure/slippage-decomposition-tca.md"),
     ("订单流付费", "04-execution-microstructure/us-equity-order-routing-pfof-and-internalization.md"),
-    ("自动减仓", "04-execution-microstructure/perp-mechanics-mark-adl-margin.md"),
-    ("标记价格", "04-execution-microstructure/perp-mechanics-mark-adl-margin.md"),
+    ("自动减仓", "04-execution-microstructure/perp-funding-mark-algorithm-design-and-adl.md"),
+    ("标记价格", "04-execution-microstructure/perp-funding-mark-algorithm-design-and-adl.md"),
     ("微价格", "04-execution-microstructure/lob-queue-priority-and-microprice.md"),
     ("资金费率", "02-strategies/crypto/funding-rate-basis.md"),
     ("期现基差", "02-strategies/crypto/funding-rate-basis.md"),
@@ -1606,6 +1607,14 @@ def verify_commonmark_bold(out_dir: Path) -> list[str]:
     return issues
 
 
+# Redirect slugs emitted via Quartz Plugin.AliasRedirects() for merged/renamed cards
+CARD_ALIASES: dict[str, list[str]] = {
+    "04-execution-microstructure/perp-funding-mark-algorithm-design-and-adl.md": [
+        "04-execution-microstructure/perp-mechanics-mark-adl-margin",
+    ],
+}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", required=True, help="Path to upstream quant-field-notes repo")
@@ -1635,6 +1644,14 @@ def main() -> int:
         dst = out_dir / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src_file, dst)
+        aliases = CARD_ALIASES.get(rel.as_posix())
+        if aliases:
+            txt = dst.read_text(encoding="utf-8")
+            if txt.startswith("---\n") and "\n---\n" in txt:
+                fm_b, b_txt = txt.split("\n---\n", 1)
+                if not re.search(r"^aliases\s*:", fm_b, re.M):
+                    alias_yaml = "aliases:\n" + "\n".join(f'  - "{a}"' for a in aliases)
+                    dst.write_text(fm_b + "\n" + alias_yaml + "\n---\n" + b_txt, encoding="utf-8")
         copied += 1
 
     # 2. Strip duplicate H1 & apply Wikipedia-style first-occurrence concept auto-linking
