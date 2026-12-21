@@ -81,6 +81,8 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("Queue Position", "04-execution-microstructure/queue-position-and-latency-modeling.md"),
     ("VPIN", "04-execution-microstructure/vpin-and-order-flow-toxicity.md"),
     ("Markout", "04-execution-microstructure/markout-and-adverse-selection-audit.md"),
+    ("PropAMM", "04-execution-microstructure/metric-xyz-propamm-markout-lp-economics.md"),
+    ("Metric.xyz", "04-execution-microstructure/metric-xyz-propamm-markout-lp-economics.md"),
     ("Lead-Lag", "02-strategies/market-microstructure/cross-venue-lead-lag-arbitrage.md"),
     ("MLOFI", "09-indicators-factors/multilevel-ofi-hawkes-and-queue-reactive.md"),
     ("Hawkes", "09-indicators-factors/multilevel-ofi-hawkes-and-queue-reactive.md"),
