@@ -165,6 +165,8 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("Anchored VWAP", "09-indicators-factors/vwap-and-anchored-vwap.md"),
     ("VWAP", "09-indicators-factors/vwap-and-anchored-vwap.md"),
     ("CVD", "09-indicators-factors/cvd-and-order-flow-delta.md"),
+    ("Lee-Ready", "09-indicators-factors/trade-direction-classification-lee-ready-tick-bvc.md"),
+    ("Bulk Volume Classification", "09-indicators-factors/trade-direction-classification-lee-ready-tick-bvc.md"),
     ("Heikin-Ashi", "09-indicators-factors/heikin-ashi-and-renko-bars.md"),
     ("SuperTrend", "09-indicators-factors/adaptive-moving-averages.md"),
     ("KAMA", "09-indicators-factors/adaptive-moving-averages.md"),
