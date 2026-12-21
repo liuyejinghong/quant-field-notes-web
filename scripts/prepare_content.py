@@ -134,6 +134,7 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("正伽马", "01-foundations/gamma-positive-negative-primer.md"),
     ("负伽马", "01-foundations/gamma-positive-negative-primer.md"),
     ("SqueezeMetrics", "04-execution-microstructure/dealer-inventory-identification-gex-vanna-charm.md"),
+    ("Drift V1", "07-postmortems-cases/case-drift-v1-abandoned-refund-vault-2026.md"),
     ("Purged K-Fold", "03-backtesting-validation/walk-forward-and-cpcv.md"),
     ("CPCV", "03-backtesting-validation/walk-forward-and-cpcv.md"),
     ("Trade Autopsy", "03-backtesting-validation/trade-loss-forensics.md"),
