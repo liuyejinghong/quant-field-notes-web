@@ -957,6 +957,9 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("按持仓百分比调仓", "04-execution-microstructure/proportional-portfolio-adjustment-and-flow-price-impact.md"),
     ("Self-Driving Portfolio", "06-research-systems/self-driving-portfolio-agentic-asset-management.md"),
     ("自驱动组合", "06-research-systems/self-driving-portfolio-agentic-asset-management.md"),
+    ("盘前合约", "02-strategies/crypto/crypto-altcoin-arb-traps-and-negative-funding-squeeze.md"),
+    ("指数硬钳位", "02-strategies/crypto/crypto-altcoin-arb-traps-and-negative-funding-squeeze.md"),
+    ("负费率借币逼空", "02-strategies/crypto/crypto-altcoin-arb-traps-and-negative-funding-squeeze.md"),
 ]
 
 # Protected inline spans where auto-linking must NEVER touch text
