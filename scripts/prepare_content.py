@@ -932,6 +932,16 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("Triangulated Stat Arb", "02-strategies/equities/triangulated-stat-arb-portfolio-of-mispriced-legs.md"),
     ("横截面期权波动率因子", "02-strategies/options-volatility/cross-underlying-option-vol-premia-and-equity-option-factors.md"),
     ("加密永续 Stat Arb", "02-strategies/crypto/crypto-stat-arb-features-ic-decay-and-combination.md"),
+    ("FVOL", "02-strategies/equities/fundamental-volatility.md"),
+    ("Fundamental Volatility", "02-strategies/equities/fundamental-volatility.md"),
+    ("IVOL", "02-strategies/equities/ivol-size-decomposition-and-borrow-costs.md"),
+    ("KAPM", "02-strategies/equities/kapm-kolmogorov-arnold-factor-zoo.md"),
+    ("Kolmogorov-Arnold", "02-strategies/equities/kapm-kolmogorov-arnold-factor-zoo.md"),
+    ("截断峰度互换", "02-strategies/options-volatility/truncated-kurtosis-swaps-and-tail-risk-premium.md"),
+    ("Truncated Kurtosis", "02-strategies/options-volatility/truncated-kurtosis-swaps-and-tail-risk-premium.md"),
+    ("按持仓百分比调仓", "04-execution-microstructure/proportional-portfolio-adjustment-and-flow-price-impact.md"),
+    ("Self-Driving Portfolio", "06-research-systems/self-driving-portfolio-agentic-asset-management.md"),
+    ("自驱动组合", "06-research-systems/self-driving-portfolio-agentic-asset-management.md"),
 ]
 
 # Protected inline spans where auto-linking must NEVER touch text
