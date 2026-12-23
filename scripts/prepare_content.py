@@ -1537,7 +1537,7 @@ def build_homepage(
             "- **👉 [AI Agent 外挂版 & 30 秒接入指南（GitHub: quant-field-notes）](https://github.com/liuyejinghong/quant-field-notes)** — 纯 Markdown 知识底座 + 零依赖双语检索 CLI + 可选本地语义检索（`tobi/qmd` / MCP）",
             "- **🧪 配套实战审计工具（[Field Lab](https://github.com/liuyejinghong/field-lab)）**：[overfit-guard](https://github.com/liuyejinghong/overfit-guard)（六层反过拟合测谎器） · [trade-autopsy](https://github.com/liuyejinghong/trade-autopsy)（交易亏损病因体检）",
             "",
-            "> **免费开放（MITNC-1.0 · Source-Available / CC BY 4.0）、持续更新**：本站由 [quant-field-notes-web](https://github.com/liuyejinghong/quant-field-notes-web) 自动从主知识库同步构建。左侧目录或顶部搜索栏可随时探索全部主题。",
+            "> **免费开放（默认 `MITNC-1.0 · Source-Available`，46 篇上游改编基础内容保留 `CC BY 4.0` 例外）、持续更新**：本站由 [quant-field-notes-web](https://github.com/liuyejinghong/quant-field-notes-web) 自动从主知识库同步构建。左侧目录或顶部搜索栏可随时探索全部主题。",
             "",
         ]
     )

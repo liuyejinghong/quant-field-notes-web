@@ -38,4 +38,4 @@ cd _quartz && npm ci && npx quartz build --serve
 ## License
 
 - 本仓库构建脚本与配置：[MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE)
-- 上游知识卡内容遵循 [`quant-field-notes`](https://github.com/liuyejinghong/quant-field-notes) 原协议（CC BY 4.0）
+- 上游知识卡与原创文档遵循 [`quant-field-notes`](https://github.com/liuyejinghong/quant-field-notes) 协议：默认采用 **MITNC-1.0**（仅 46 篇改编卡中源自 `@RitOnchain/awesome-claude-trading` 的基础内容保留 `CC BY 4.0` 例外）
