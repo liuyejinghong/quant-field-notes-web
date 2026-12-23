@@ -55,6 +55,7 @@ jobs:
           cp styles/custom.scss _quartz/quartz/styles/custom.scss
           rm -rf _quartz/quartz/custom-components
           cp -r components _quartz/quartz/custom-components
+          python3 scripts/patch_quartz.py --quartz _quartz
           python3 scripts/prepare_content.py --source _data --out _quartz/content --meta-out _quartz/site.release.ts
 
       - name: Build static site with Quartz 4

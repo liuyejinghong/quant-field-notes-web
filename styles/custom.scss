@@ -642,22 +642,48 @@ header:has(.qfn-topbar) {
 
 @media all and ($mobile) {
   .qfn-topbar-inner {
-    padding-inline: 0.9rem;
-    gap: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: 0.75rem;
+    gap: 0.45rem;
+  }
+  .qfn-brand-group {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 0.4rem;
+    overflow: hidden;
   }
   .qfn-brand {
-    font-size: 0.92rem;
+    font-size: 0.88rem;
+    gap: 0.4rem;
+    min-width: 0;
+    flex: 0 1 auto;
+  }
+  .qfn-brand-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .qfn-version-pill {
+    flex: 0 0 auto;
     height: 22px;
     padding: 0 0.44rem;
     font-size: 0.67rem;
-    gap: 0.26rem;
+    gap: 0.24rem;
+    white-space: nowrap;
+  }
+  .qfn-version-icon {
+    display: none;
+  }
+  .qfn-topbar-actions {
+    flex: 0 0 auto;
+    gap: 0.35rem;
   }
   .qfn-social-pill {
-    height: 32px;
-    padding: 0 0.62rem;
-    font-size: 0.78rem;
+    height: 30px;
+    padding: 0 0.52rem;
+    font-size: 0.75rem;
+    flex-shrink: 0;
   }
   .qfn-gh-pill .qfn-pill-label {
     display: none;
@@ -671,13 +697,20 @@ header:has(.qfn-topbar) {
     display: none;
   }
   .qfn-x-pill {
-    width: 32px;
+    width: 30px;
     padding: 0;
     justify-content: center;
   }
   .qfn-theme-slot {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 440px) {
+  .qfn-brand-text {
+    display: none;
   }
 }
 
