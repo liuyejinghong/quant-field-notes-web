@@ -63,6 +63,11 @@ jobs:
           UMAMI_WEBSITE_ID: ${{ vars.UMAMI_WEBSITE_ID }}
         run: npx quartz build
 
+      - name: Copy GEO files (llms.txt and robots.txt)
+        run: |
+          cp _data/llms.txt _quartz/public/llms.txt
+          cp static/robots.txt _quartz/public/robots.txt
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
