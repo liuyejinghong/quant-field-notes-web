@@ -2,7 +2,7 @@
 
 > ### 入口导航
 > - **人类直接阅读**：**[打开在线网页版](https://liuyejinghong.github.io/quant-field-notes-web/)**（Apple 极简液态玻璃主题、交互式知识图谱、正文术语悬停预览、反向链接与全站秒搜）
-> - **给 AI Agent 挂载**：前往主仓库 **[`liuyejinghong/quant-field-notes`](https://github.com/liuyejinghong/quant-field-notes)**（30 秒接入 Claude Code / Antigravity / Cursor / Codex，按需检索不爆上下文）
+> - **给 AI Agent 挂载**：前往主仓库 **[`liuyejinghong/quant-field-notes`](https://github.com/liuyejinghong/quant-field-notes)**（30 秒接入 Antigravity / Cursor / Codex / Pi，按需检索不爆上下文）
 
 ## 架构设计：数据仓与展示仓完全解耦
 

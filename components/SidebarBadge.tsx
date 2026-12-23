@@ -12,7 +12,7 @@ const SidebarBadge: QuartzComponent = ({ allFiles }: QuartzComponentProps) => {
       href={SITE_META.github.url}
       target="_blank"
       rel="noopener noreferrer"
-      title="安装 AI Agent 外挂版（Claude Code / Antigravity / Cursor / Codex）"
+      title="安装 AI Agent 外挂版（Antigravity / Cursor / Codex / Pi）"
     >
       <span class="qfn-badge-dot" aria-hidden="true" />
       <span class="qfn-badge-title">AI Agent 外挂版</span>
