@@ -960,6 +960,9 @@ CONCEPT_MAP: list[tuple[str, str]] = [
     ("盘前合约", "02-strategies/crypto/crypto-altcoin-arb-traps-and-negative-funding-squeeze.md"),
     ("指数硬钳位", "02-strategies/crypto/crypto-altcoin-arb-traps-and-negative-funding-squeeze.md"),
     ("负费率借币逼空", "02-strategies/crypto/crypto-altcoin-arb-traps-and-negative-funding-squeeze.md"),
+    ("自适应保本", "05-risk-portfolio/adaptive-breakeven-time-decay-and-tagged-exits.md"),
+    ("级联时间衰减", "05-risk-portfolio/adaptive-breakeven-time-decay-and-tagged-exits.md"),
+    ("多模式状态机", "05-risk-portfolio/adaptive-breakeven-time-decay-and-tagged-exits.md"),
 ]
 
 # Protected inline spans where auto-linking must NEVER touch text
