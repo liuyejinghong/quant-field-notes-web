@@ -11,6 +11,8 @@ export const sharedPageComponents: SharedLayout = {
   afterBody: [],
   footer: Component.Footer({
     links: {
+      "QuantPort 官网": "https://quantport.cloud",
+      "ChartLoom": "https://chart.quantport.cloud",
       "GitHub (quant-field-notes)": SITE_META.github.url,
       "X (Twitter)": SITE_META.x.url,
       "Field Lab 审计工具": SITE_META.github.fieldLabUrl,
